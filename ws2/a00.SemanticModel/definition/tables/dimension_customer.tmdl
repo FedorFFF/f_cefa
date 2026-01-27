@@ -1,0 +1,125 @@
+table dimension_customer
+	lineageTag: ce70de05-d260-4698-a90e-6a71b3bb5805
+	sourceLineageTag: 9454ec2a-ea7f-4c9f-b874-db103f31e67f
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d3c0b7e-ae70-4839-acdb-0984a815ca8c
+		sourceLineageTag: f51f0168-b621-45f2-9a01-7aed00177722
+		dataCategory: Uncategorized
+		summarizeBy: count
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = User
+
+	column WWICustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: afdfea2f-131e-44ab-a09f-bdde83679b91
+		sourceLineageTag: d1458d35-fc2e-4e1c-bdb3-940568fbf4a6
+		dataCategory: Uncategorized
+		summarizeBy: count
+		sourceColumn: WWICustomerID
+
+		annotation SummarizationSetBy = User
+
+	column Customer
+		dataType: string
+		lineageTag: 2cf597ca-72e0-487b-b815-7a1accd7627b
+		sourceLineageTag: a5fad588-3827-4e25-ac55-a73e46e48438
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Customer
+
+		annotation SummarizationSetBy = User
+
+	column BillToCustomer
+		dataType: string
+		lineageTag: 2934030c-92ff-4679-aea1-2c19d52161ba
+		sourceLineageTag: 60d6a5ad-2262-4082-b3f8-8028d7dcaf5b
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: BillToCustomer
+
+		annotation SummarizationSetBy = User
+
+	column Category
+		dataType: string
+		lineageTag: 49976151-94ca-415e-bbe3-254dcf15923a
+		sourceLineageTag: c9382e00-8429-4eb7-9882-35a8302ff419
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = User
+
+	column BuyingGroup
+		dataType: string
+		lineageTag: 02f7236a-c674-406e-b174-a32cc084c2c0
+		sourceLineageTag: 0dde6d1e-44b5-4d5d-87e4-4c14ee4d37f4
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: BuyingGroup
+
+		annotation SummarizationSetBy = User
+
+	column PrimaryContact
+		dataType: string
+		lineageTag: d00adcf9-d330-452b-8cae-d6c4aedceb57
+		sourceLineageTag: a5596705-32e2-4565-980e-9cc66a808e7e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: PrimaryContact
+
+		annotation SummarizationSetBy = User
+
+	column PostalCode
+		dataType: string
+		lineageTag: f26d1bcb-9387-40a5-aaac-60e6931537d4
+		sourceLineageTag: ede853a7-ea46-4ebe-8292-1f067c420f17
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: PostalCode
+
+		annotation SummarizationSetBy = User
+
+	column ValidFrom
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: a8d5b929-6409-4172-a728-602f6aa47cd0
+		sourceLineageTag: 56b054f8-dae9-4bac-b491-6e39f655692b
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: ValidFrom
+
+		annotation SummarizationSetBy = User
+
+	column ValidTo
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 4ff7c7fc-0a7f-4b3e-848a-c877dc3ae0a8
+		sourceLineageTag: c688d7e7-34bb-4098-863f-f319dd00fc9b
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: ValidTo
+
+		annotation SummarizationSetBy = User
+
+	column LineageKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 18bb9071-c453-451a-9ff6-11041e046f9f
+		sourceLineageTag: af45585c-30af-4635-9925-a8adcc7ed164
+		dataCategory: Uncategorized
+		summarizeBy: count
+		sourceColumn: LineageKey
+
+		annotation SummarizationSetBy = User
+
+	partition dimension_customer = entity
+		mode: directQuery
+		source
+			entityName: dimension_customer
+			expressionSource: 'DirectQuery to AS - semant1'
+

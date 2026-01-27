@@ -1,0 +1,138 @@
+table sales_silver
+	lineageTag: afed9972-93b2-48f0-836d-a9bf07803598
+	sourceLineageTag: [sales].[sales_silver]
+
+	column SalesOrderNumber
+		dataType: string
+		lineageTag: 311da4b1-ca51-486a-b9e7-1943de74e757
+		sourceLineageTag: SalesOrderNumber
+		summarizeBy: none
+		sourceColumn: SalesOrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesOrderLineNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 9687c695-727a-471e-ac88-07b970f179a1
+		sourceLineageTag: SalesOrderLineNumber
+		summarizeBy: sum
+		sourceColumn: SalesOrderLineNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fd145d0d-89b3-4b06-ba44-f4547b0bcd44
+		sourceLineageTag: OrderDate
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: e92a6eb6-05f1-4055-8038-caf85d3137df
+		sourceLineageTag: CustomerName
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: 2ab1fc93-d1d5-46ee-ac4f-1d467a657457
+		sourceLineageTag: Email
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: 987983af-f093-4d90-be01-d53be27aa762
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: cc6f0dd6-386c-4a41-9918-4d199ed17c7f
+		sourceLineageTag: Quantity
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		lineageTag: b464ffc6-b51a-426b-96d1-688dca75740c
+		sourceLineageTag: UnitPrice
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Tax
+		dataType: double
+		lineageTag: 58793012-6a24-4078-89bb-684939645fb8
+		sourceLineageTag: Tax
+		summarizeBy: sum
+		sourceColumn: Tax
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FileName
+		dataType: string
+		lineageTag: 39fff34b-24f5-4c3d-ac51-5c6b2064d4aa
+		sourceLineageTag: FileName
+		summarizeBy: none
+		sourceColumn: FileName
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsFlagged
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 358d8ade-43b2-41bb-a260-ceaa50e77574
+		sourceLineageTag: IsFlagged
+		summarizeBy: none
+		sourceColumn: IsFlagged
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedTS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 194bfac0-17e8-4e37-9096-5f8e29efd6ba
+		sourceLineageTag: CreatedTS
+		summarizeBy: none
+		sourceColumn: CreatedTS
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedTS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1e36082c-6844-41e1-800a-10f03fc69de5
+		sourceLineageTag: ModifiedTS
+		summarizeBy: none
+		sourceColumn: ModifiedTS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition sales_silver = entity
+		mode: directLake
+		source
+			entityName: sales_silver
+			schemaName: sales
+			expressionSource: 'DirectLake - Alake'
+

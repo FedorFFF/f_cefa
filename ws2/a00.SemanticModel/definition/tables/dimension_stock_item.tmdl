@@ -1,0 +1,216 @@
+table dimension_stock_item
+	lineageTag: 2a40be27-31fb-4ddf-953c-5ee25c7c812b
+	sourceLineageTag: f43cf042-d10a-4907-90de-40f19f6b1e3f
+
+	column StockItemKey
+		dataType: int64
+		formatString: 0
+		lineageTag: f8c38f66-5046-4b2d-8b5c-a52b3d77e2f5
+		sourceLineageTag: 0a424ffc-439f-40e3-bef6-14f63dbe4311
+		dataCategory: Uncategorized
+		summarizeBy: count
+		sourceColumn: StockItemKey
+
+		annotation SummarizationSetBy = User
+
+	column WWIStockItemID
+		dataType: int64
+		formatString: 0
+		lineageTag: 21fe6313-0855-46f2-aa4f-ffe345623530
+		sourceLineageTag: 57069b7b-4394-4400-b883-05a3287c768c
+		dataCategory: Uncategorized
+		summarizeBy: count
+		sourceColumn: WWIStockItemID
+
+		annotation SummarizationSetBy = User
+
+	column StockItem
+		dataType: string
+		lineageTag: e763fcd7-0393-4b2f-ac6d-2c49af797269
+		sourceLineageTag: ea9a1018-0d77-4eba-b574-402cb73e1ff1
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: StockItem
+
+		annotation SummarizationSetBy = User
+
+	column Color
+		dataType: string
+		lineageTag: 5f25d240-1409-467f-9b52-6e17f2d62ec2
+		sourceLineageTag: e961e7e4-6265-4ad5-ac09-6d1acac243c2
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Color
+
+		annotation SummarizationSetBy = User
+
+	column SellingPackage
+		dataType: string
+		lineageTag: 81e0b729-383c-4052-856e-68ade2946c95
+		sourceLineageTag: 23281308-3a1e-459a-a181-e6fb215e804c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: SellingPackage
+
+		annotation SummarizationSetBy = User
+
+	column BuyingPackage
+		dataType: string
+		lineageTag: db3429cf-c5ee-4181-9c04-55c9c64a6918
+		sourceLineageTag: 00d1030c-3183-4f18-895d-38bd82740466
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: BuyingPackage
+
+		annotation SummarizationSetBy = User
+
+	column Brand
+		dataType: string
+		lineageTag: 558ac92a-4195-4a52-851d-427654cf1208
+		sourceLineageTag: 9df8d4d2-dd80-4d0e-826f-1a9e97190964
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = User
+
+	column Size
+		dataType: string
+		lineageTag: 411159e9-78b3-4b24-8599-6a6aa3a219a9
+		sourceLineageTag: 082fcefb-aa4f-4cb9-b931-15ee443725e6
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Size
+
+		annotation SummarizationSetBy = User
+
+	column LeadTimeDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 71636e0c-3076-4c54-95d9-5f33e747587e
+		sourceLineageTag: e23d1412-bb9c-4966-a2fd-9ff6ef879de9
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: LeadTimeDays
+
+		annotation SummarizationSetBy = User
+
+	column QuantityPerOuter
+		dataType: int64
+		formatString: 0
+		lineageTag: 38c59180-965b-4288-abd2-3866a629c934
+		sourceLineageTag: ae3e5407-d3e9-45b2-bed2-e7ac6b850bc2
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: QuantityPerOuter
+
+		annotation SummarizationSetBy = User
+
+	column IsChillerStock
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4bddb523-40aa-4b64-a1a6-8e1ba89570d5
+		sourceLineageTag: aeb78094-3912-42d7-b82f-84f656233a7d
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: IsChillerStock
+
+		annotation SummarizationSetBy = User
+
+	column Barcode
+		dataType: string
+		lineageTag: de37b7fd-2861-4184-afc6-287a2c948826
+		sourceLineageTag: f4343154-bc2b-4471-bba5-b0fadd538681
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Barcode
+
+		annotation SummarizationSetBy = User
+
+	column TaxRate
+		dataType: double
+		lineageTag: 53b1a6c4-1d73-4530-8976-b3d1de24cdfc
+		sourceLineageTag: 98d47fa5-8ad7-4d31-aac7-9bdba053aebe
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: TaxRate
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitPrice
+		dataType: double
+		lineageTag: b5f06fe8-eb88-4a59-89b2-e6e9a032ce2d
+		sourceLineageTag: 4b568575-e5c8-4344-bf2a-9537aec9751e
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RecommendedRetailPrice
+		dataType: double
+		lineageTag: cee9262d-2dd4-4c6d-9cae-fdcd092ac420
+		sourceLineageTag: 8f8ebfd7-43c1-42cd-8e27-29db8dfe0d8e
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: RecommendedRetailPrice
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TypicalWeightPerUnit
+		dataType: double
+		lineageTag: a27ebbc7-6ddc-4f27-88eb-35c8ff99162f
+		sourceLineageTag: 5e35f18d-bbb8-44ba-8257-e90bb21ce21c
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: TypicalWeightPerUnit
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ValidFrom
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: ded5e303-3556-4129-8f1b-defddbe87104
+		sourceLineageTag: 237cff25-9248-4f7f-8b57-7ae0991b5dd1
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: ValidFrom
+
+		annotation SummarizationSetBy = User
+
+	column ValidTo
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 8114cd35-7a54-4e71-bd7f-47c9fc2cb19f
+		sourceLineageTag: 8a53a6b9-5caf-4758-8cb8-04c2cf56edd9
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: ValidTo
+
+		annotation SummarizationSetBy = User
+
+	column LineageKey
+		dataType: int64
+		formatString: 0
+		lineageTag: d7ddf45f-3073-454f-9b85-92b5838e06ba
+		sourceLineageTag: 081747cf-137f-473d-816e-9fb9e3ed9d43
+		dataCategory: Uncategorized
+		summarizeBy: count
+		sourceColumn: LineageKey
+
+		annotation SummarizationSetBy = User
+
+	partition dimension_stock_item = entity
+		mode: directQuery
+		source
+			entityName: dimension_stock_item
+			expressionSource: 'DirectQuery to AS - semant1'
+

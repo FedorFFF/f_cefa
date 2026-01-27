@@ -1,0 +1,12 @@
+relationship c30df81a-34a4-758f-a86e-2b52acf12744
+	fromColumn: factsales_gold.CustomerID
+	toColumn: dimcustomer_gold.CustomerID
+
+relationship d56baa33-71f2-c00b-dcba-b6c78d700b33
+	fromColumn: factsales_gold.OrderDate
+	toColumn: dimdate_gold.OrderDate
+
+relationship 7bcab51e-a866-2fb4-f51a-13697e693981
+	fromColumn: factsales_gold.ItemID
+	toColumn: dimproduct_gold.ItemID
+

@@ -1,0 +1,96 @@
+table dimension_employee
+	lineageTag: 4fe6bacf-b06f-4413-a24d-7cbf7af253f2
+	sourceLineageTag: e95c8653-500f-4c5e-b841-8e848fe3b206
+
+	column EmployeeKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 635ff2c5-95c0-44b7-89f5-614f70317894
+		sourceLineageTag: a10282ed-f499-4d5e-ba5c-810d8d22ef17
+		dataCategory: Uncategorized
+		summarizeBy: count
+		sourceColumn: EmployeeKey
+
+		annotation SummarizationSetBy = User
+
+	column WWIEmployeeID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ebec7ec-ba67-4b7a-9dbd-3af73520d914
+		sourceLineageTag: f93a513b-fead-4ae3-af38-3cb99824a475
+		dataCategory: Uncategorized
+		summarizeBy: count
+		sourceColumn: WWIEmployeeID
+
+		annotation SummarizationSetBy = User
+
+	column Employee
+		dataType: string
+		lineageTag: c16c0dec-3904-4487-9f27-5296fd295487
+		sourceLineageTag: e5a4dd2b-e8f3-45d1-a673-cc191ed54d35
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Employee
+
+		annotation SummarizationSetBy = User
+
+	column PreferredName
+		dataType: string
+		lineageTag: 2bd98484-6990-4be9-b293-765356f821bb
+		sourceLineageTag: 8e6e3a5f-7127-4c66-a1a8-2118cb1a400a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: PreferredName
+
+		annotation SummarizationSetBy = User
+
+	column IsSalesperson
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 75f21161-f755-45e2-8435-d03874fd2ac2
+		sourceLineageTag: 9c69d544-17e7-4dde-a59f-59d034768194
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: IsSalesperson
+
+		annotation SummarizationSetBy = User
+
+	column ValidFrom
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 5b3b60dd-7352-4f54-bbf4-0e6c75a5f6b6
+		sourceLineageTag: 85c55234-a329-426c-97d3-b02ff0e51540
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: ValidFrom
+
+		annotation SummarizationSetBy = User
+
+	column ValidTo
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 63f6d2cd-74f1-42c9-b548-ebc35ca48403
+		sourceLineageTag: 3c0ba539-22e9-4108-b89f-a07a3cd310f3
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: ValidTo
+
+		annotation SummarizationSetBy = User
+
+	column LineageKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e4ec0ae-b7ea-40d3-a717-afdefac53e9f
+		sourceLineageTag: cf9fcb00-799a-46df-98d0-b2bcd0c9da6e
+		dataCategory: Uncategorized
+		summarizeBy: count
+		sourceColumn: LineageKey
+
+		annotation SummarizationSetBy = User
+
+	partition dimension_employee = entity
+		mode: directQuery
+		source
+			entityName: dimension_employee
+			expressionSource: 'DirectQuery to AS - semant1'
+

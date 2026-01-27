@@ -1,0 +1,39 @@
+table dimproduct_gold
+	lineageTag: 4ac7840c-96cd-4ecb-b310-598c38e35741
+	sourceLineageTag: [sales].[dimproduct_gold]
+
+	column ItemName
+		dataType: string
+		lineageTag: e4f5afe9-f023-4e97-876f-8bfafae2f65c
+		sourceLineageTag: ItemName
+		summarizeBy: none
+		sourceColumn: ItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemID
+		dataType: int64
+		formatString: 0
+		lineageTag: ce7c6c23-7689-4ab8-a8cf-a50ccc4c9402
+		sourceLineageTag: ItemID
+		summarizeBy: none
+		sourceColumn: ItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemInfo
+		dataType: string
+		lineageTag: a141850f-79bb-45e0-a37b-8388bec6916a
+		sourceLineageTag: ItemInfo
+		summarizeBy: none
+		sourceColumn: ItemInfo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dimproduct_gold = entity
+		mode: directLake
+		source
+			entityName: dimproduct_gold
+			schemaName: sales
+			expressionSource: 'DirectLake - Alake'
+

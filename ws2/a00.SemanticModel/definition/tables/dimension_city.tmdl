@@ -1,0 +1,161 @@
+/// 111 с Power BI
+table dimension_city
+	lineageTag: baaff3f2-c3da-4203-9170-0aadb992a051
+	sourceLineageTag: 82443445-b546-44a0-8916-05150fda2049
+
+	column CityKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 1980a863-5bcc-4039-a172-29525094f87e
+		sourceLineageTag: 917dce27-f011-46d4-847f-0e297a6ade2a
+		dataCategory: Uncategorized
+		summarizeBy: count
+		sourceColumn: CityKey
+
+		annotation SummarizationSetBy = User
+
+	column WWICityID
+		dataType: int64
+		formatString: 0
+		lineageTag: b1a355ac-9795-4554-b3fd-8e1c940993e1
+		sourceLineageTag: b20852b3-0cd5-4eab-a229-fc70f297f653
+		dataCategory: Uncategorized
+		summarizeBy: count
+		sourceColumn: WWICityID
+
+		annotation SummarizationSetBy = User
+
+	column City
+		dataType: string
+		lineageTag: 3841d623-2c13-4dc1-84e5-92cc0213c26e
+		sourceLineageTag: f23a6c78-cf87-4f8d-87c4-861875d06891
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = User
+
+	column StateProvince
+		dataType: string
+		lineageTag: 9b2d7a0e-3b1a-45d6-aabc-2c8434418d40
+		sourceLineageTag: 1fd3d58b-93de-4426-bf57-fb14a2a5e140
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: StateProvince
+
+		annotation SummarizationSetBy = User
+
+	column Country
+		dataType: string
+		lineageTag: 61bb5e34-f513-4f05-9ca2-070cafd2b21c
+		sourceLineageTag: b918486b-1714-415e-b992-f76fc5f60e02
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = User
+
+	column Continent
+		dataType: string
+		lineageTag: 2780a23e-5bd7-4b57-a70b-c89ccec1075b
+		sourceLineageTag: 67341c3b-bf69-4d02-b246-e9088255e5a1
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Continent
+
+		annotation SummarizationSetBy = User
+
+	column SalesTerritory
+		dataType: string
+		lineageTag: 647cb0b7-bf04-4a14-ba85-f52fb2985f25
+		sourceLineageTag: 918eb884-4b18-426f-aa78-aa90d8e68d71
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: SalesTerritory
+
+		annotation SummarizationSetBy = User
+
+	column Region
+		dataType: string
+		lineageTag: c26ca8ea-fbfa-4d02-a41d-4301b16ccb0d
+		sourceLineageTag: ca7487a5-bbff-4c0b-a303-3b4657159ac8
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = User
+
+	column Subregion
+		dataType: string
+		lineageTag: dd0f0b75-1f84-4e14-88f0-2b29a5ec2d68
+		sourceLineageTag: e7deaa2f-6be1-4ca8-8154-8d2508c0d032
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Subregion
+
+		annotation SummarizationSetBy = User
+
+	column Location
+		dataType: string
+		lineageTag: 7392eb4b-f6fb-4624-a98a-99757d015198
+		sourceLineageTag: cca0975a-dadd-467a-ad4c-58b1c40a7526
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = User
+
+	column LatestRecordedPopulation
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c61c2e8-335d-4f5d-a6e9-2a0c281b6305
+		sourceLineageTag: 98872a84-0f13-4ad7-8817-0b64daf8eb38
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: LatestRecordedPopulation
+
+		annotation SummarizationSetBy = User
+
+	column ValidFrom
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 96fe17f8-cf46-43fc-81cc-69a75b1b4065
+		sourceLineageTag: b2c7b356-9675-4d15-8741-8960936f0d37
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: ValidFrom
+
+		annotation SummarizationSetBy = User
+
+	column ValidTo
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: fb79f463-e50d-4cee-a337-1c9f5a7db5da
+		sourceLineageTag: 6ccca352-784e-4f50-9dc5-f72a1efa7d4d
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: ValidTo
+
+		annotation SummarizationSetBy = User
+
+	column LineageKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 19b0413a-c824-4622-9103-c965e97ea4f8
+		sourceLineageTag: f2a43b08-59d9-4612-b3c9-62256517f811
+		dataCategory: Uncategorized
+		summarizeBy: count
+		sourceColumn: LineageKey
+
+		annotation SummarizationSetBy = User
+
+	partition dimension_city = entity
+		mode: directQuery
+		source
+			entityName: dimension_city
+			expressionSource: 'DirectQuery to AS - semant1'
+
+	changedProperty = Name
+
+	changedProperty = Description
+
