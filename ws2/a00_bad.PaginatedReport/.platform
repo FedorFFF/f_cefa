@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "PaginatedReport",
+    "displayName": "a00_bad"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "894a81e5-a951-9bfb-4d8a-2ec39f1588ab"
+  }
+}
