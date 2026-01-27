@@ -1,0 +1,43 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {},
+  "name": "Gen2-s",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "DefaultDestination": {
+      "queryId": "8a9da207-9ea3-410a-acab-395157c0a8c7",
+      "queryName": "DefaultDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "Suppliers": {
+      "queryId": "5be2e61b-404d-47ce-a162-27fd7459758d",
+      "queryName": "Suppliers",
+      "loadEnabled": false
+    },
+    "Suppliers_DataDestination": {
+      "queryId": "a47cc280-d9e8-40af-b40b-8bf6da203fcc",
+      "queryName": "Suppliers_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "Warehouse",
+      "kind": "Warehouse",
+      "connectionId": "{\"ClusterId\":\"07530d95-d06a-4d46-8362-58fcdf85a8de\",\"DatasourceId\":\"44da0cc1-5c4a-464b-abd7-8e6463501a8b\"}"
+    },
+    {
+      "path": "https://services.odata.org/v4/northwind/northwind.svc/",
+      "kind": "OData",
+      "connectionId": "{\"ClusterId\":\"07530d95-d06a-4d46-8362-58fcdf85a8de\",\"DatasourceId\":\"eef72aef-c5a2-4cd2-be8a-82c2cc2e5cb7\"}"
+    },
+    {
+      "path": "FabricSql",
+      "kind": "FabricSql",
+      "connectionId": "{\"ClusterId\":\"07530d95-d06a-4d46-8362-58fcdf85a8de\",\"DatasourceId\":\"22705c9e-d326-4e9c-96af-bb84e4b035ef\"}"
+    }
+  ]
+}
