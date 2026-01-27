@@ -1,0 +1,478 @@
+{
+  "dependencies": [
+    {
+      "itemType": "Environment",
+      "itemObjectId": "36573456-c0c6-b21c-40f8-e688a532b2a9",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "Lakehouse",
+      "itemObjectId": "806f85ad-f069-ae86-40d0-9c42fb45d3cf",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "Lakehouse",
+      "itemObjectId": "e18e4524-c2ea-879e-49cd-48cd9e2d3b3a",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "Lakehouse",
+      "itemObjectId": "f39c678b-b62e-9bc0-419c-f6506eb690b5",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "Lakehouse",
+      "itemObjectId": "f603a624-c132-b387-4e4e-eacffcfa99af",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "Pipeline",
+      "itemObjectId": "192a3926-dd80-879b-4f89-85683fe66845",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "Pipeline",
+      "itemObjectId": "235904dc-43aa-a939-4235-396e9739596c",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "Pipeline",
+      "itemObjectId": "24d2bce6-02e6-ab9d-45ad-06b6db9e7b27",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "Pipeline",
+      "itemObjectId": "2cf79178-228b-a525-45a5-d48b57a56d92",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "Pipeline",
+      "itemObjectId": "8b0bd3df-2b9b-b4ec-49e6-b1cbd8bb5257",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "Pipeline",
+      "itemObjectId": "b86b23ed-890a-b7ad-4aa8-b2312df7cf22",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "SynapseNotebook",
+      "itemObjectId": "0752399b-328d-ab70-49ee-fb8a932385d8",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "SynapseNotebook",
+      "itemObjectId": "19eeced5-fe80-b344-42af-7d3b8017731b",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "SynapseNotebook",
+      "itemObjectId": "27d931d1-efbd-a7d5-4487-54a8f516a34c",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "SynapseNotebook",
+      "itemObjectId": "2c05e8d6-bda3-9642-4295-5e7e6f7a638d",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "SynapseNotebook",
+      "itemObjectId": "388e8ea2-2eea-8e94-47c8-434292823f01",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "SynapseNotebook",
+      "itemObjectId": "3e4528c2-94e8-8339-473d-7277b0e45bf6",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "SynapseNotebook",
+      "itemObjectId": "4dd2a386-acf1-8f65-4b67-b24363681095",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "SynapseNotebook",
+      "itemObjectId": "4df5c299-a7cb-afe9-4f1b-c9fc5b385717",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "SynapseNotebook",
+      "itemObjectId": "5e2746a0-f245-b943-4559-fe8272934d8c",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "SynapseNotebook",
+      "itemObjectId": "63f112e4-8589-b5cf-4356-82f4714232b0",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "SynapseNotebook",
+      "itemObjectId": "8caed94f-2e6c-a1bc-4903-200bca84df36",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "SynapseNotebook",
+      "itemObjectId": "9e6e37f8-1693-b2e3-4c8e-7415d20f6f6a",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "SynapseNotebook",
+      "itemObjectId": "a66a9685-8e9f-8358-4deb-b99d2958d83d",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "SynapseNotebook",
+      "itemObjectId": "b2628177-f7d5-9955-4124-b9ba742c3681",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "SynapseNotebook",
+      "itemObjectId": "b268446c-b6d3-8554-47c2-ecf2475aac66",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "SynapseNotebook",
+      "itemObjectId": "cadc4e65-b7fb-b56f-49c6-80176aad9435",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "itemType": "SynapseNotebook",
+      "itemObjectId": "dfc44f0e-a329-ade8-45e9-5a08718ce53d",
+      "folderObjectId": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "indirectDependencies": [],
+  "itemContents": [
+    {
+      "name": "relational-fhir-data-foundations",
+      "version": "1.3.1",
+      "provisionState": "Active",
+      "deployedItems": {
+        "administration-lakehouse": {
+          "objectId": "806f85ad-f069-ae86-40d0-9c42fb45d3cf",
+          "itemKey": "administration-lakehouse",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_admin",
+          "version": "1.3.0",
+          "itemType": "Lakehouse"
+        },
+        "hds-environment": {
+          "objectId": "36573456-c0c6-b21c-40f8-e688a532b2a9",
+          "itemKey": "hds-environment",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_environment",
+          "version": "1.3.1",
+          "itemType": "Environment"
+        },
+        "silver-lakehouse": {
+          "objectId": "e18e4524-c2ea-879e-49cd-48cd9e2d3b3a",
+          "itemKey": "silver-lakehouse",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_silver",
+          "version": "1.3.1",
+          "itemType": "Lakehouse"
+        },
+        "bronze-lakehouse": {
+          "objectId": "f39c678b-b62e-9bc0-419c-f6506eb690b5",
+          "itemKey": "bronze-lakehouse",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_bronze",
+          "version": "1.3.1",
+          "itemType": "Lakehouse"
+        },
+        "setup-and-config-notebook": {
+          "objectId": "5e2746a0-f245-b943-4559-fe8272934d8c",
+          "itemKey": "setup-and-config-notebook",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_config_notebook",
+          "version": "1.3.0",
+          "itemType": "Notebook"
+        },
+        "silver-sample-flatten-extension-utility-notebook": {
+          "objectId": "b2628177-f7d5-9955-4124-b9ba742c3681",
+          "itemKey": "silver-sample-flatten-extension-utility-notebook",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_fhir_flattening_sample",
+          "version": "1.0.0",
+          "itemType": "Notebook"
+        },
+        "bronze-silver-flatten-notebook": {
+          "objectId": "2c05e8d6-bda3-9642-4295-5e7e6f7a638d",
+          "itemKey": "bronze-silver-flatten-notebook",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_bronze_silver_flatten",
+          "version": "1.2.0",
+          "itemType": "Notebook"
+        },
+        "raw-process-movement-notebook": {
+          "objectId": "388e8ea2-2eea-8e94-47c8-434292823f01",
+          "itemKey": "raw-process-movement-notebook",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_raw_process_movement",
+          "version": "1.2.0",
+          "itemType": "Notebook"
+        },
+        "raw-bronze-ingestion-notebook": {
+          "objectId": "dfc44f0e-a329-ade8-45e9-5a08718ce53d",
+          "itemKey": "raw-bronze-ingestion-notebook",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_fhir_ndjson_bronze_ingestion",
+          "version": "1.2.0",
+          "itemType": "Notebook"
+        },
+        "generic-dtt-transformation-notebook": {
+          "objectId": "0752399b-328d-ab70-49ee-fb8a932385d8",
+          "itemKey": "generic-dtt-transformation-notebook",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_generic_dtt_transformation",
+          "version": "1.3.0",
+          "itemType": "Notebook"
+        },
+        "clinical-data-foundation-ingestion-pipeline": {
+          "objectId": "2cf79178-228b-a525-45a5-d48b57a56d92",
+          "itemKey": "clinical-data-foundation-ingestion-pipeline",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_clinical_data_foundation_ingestion",
+          "version": "1.2.0",
+          "itemType": "DataPipeline"
+        },
+        "internal-config-data": {
+          "objectId": "00000000-0000-0000-0000-000000000000",
+          "itemKey": "internal-config-data",
+          "provisionState": "Active",
+          "displayName": "Config Data",
+          "version": "1.3.0",
+          "itemType": "ConfigData"
+        }
+      }
+    },
+    {
+      "name": "sample-data",
+      "version": "1.2.0",
+      "provisionState": "Active",
+      "deployedItems": {
+        "dmh4h-sampledata": {
+          "objectId": "00000000-0000-0000-0000-000000000000",
+          "itemKey": "dmh4h-sampledata",
+          "provisionState": "Active",
+          "displayName": "51KSyntheticPatients",
+          "version": "1.0.0",
+          "itemType": "SampleData"
+        },
+        "dm4h-imaging-data": {
+          "objectId": "00000000-0000-0000-0000-000000000000",
+          "itemKey": "dm4h-imaging-data",
+          "provisionState": "Active",
+          "displayName": "340ImagingStudies",
+          "version": "1.0.0",
+          "itemType": "SampleData"
+        },
+        "dm4h-sdoh-data": {
+          "objectId": "00000000-0000-0000-0000-000000000000",
+          "itemKey": "dm4h-sdoh-data",
+          "provisionState": "Active",
+          "displayName": "8SDOHPublicDatasets",
+          "version": "1.2.0",
+          "itemType": "SampleData"
+        },
+        "dm4h-cclfclaims-data": {
+          "objectId": "00000000-0000-0000-0000-000000000000",
+          "itemKey": "dm4h-cclfclaims-data",
+          "provisionState": "Active",
+          "displayName": "8KCCLFClaims",
+          "version": "1.0.0",
+          "itemType": "SampleData"
+        }
+      }
+    },
+    {
+      "name": "dicom-data-ingestion",
+      "version": "1.3.0",
+      "provisionState": "Active",
+      "deployedItems": {
+        "imaging-dicom-silver-metastore-transformation-notebook": {
+          "objectId": "3e4528c2-94e8-8339-473d-7277b0e45bf6",
+          "itemKey": "imaging-dicom-silver-metastore-transformation-notebook",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_imaging_dicom_silver_metastore_transformation",
+          "version": "1.3.0",
+          "itemType": "Notebook"
+        },
+        "dicom-fhir-conversion-notebook": {
+          "objectId": "4dd2a386-acf1-8f65-4b67-b24363681095",
+          "itemKey": "dicom-fhir-conversion-notebook",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_imaging_dicom_fhir_conversion",
+          "version": "1.3.0",
+          "itemType": "Notebook"
+        },
+        "dicom-extract-bronze-ingestion-notebook": {
+          "objectId": "19eeced5-fe80-b344-42af-7d3b8017731b",
+          "itemKey": "dicom-extract-bronze-ingestion-notebook",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_imaging_dicom_extract_bronze_ingestion",
+          "version": "1.2.0",
+          "itemType": "Notebook"
+        },
+        "imaging-dicom-patch-file-bronze-ingestion-notebook": {
+          "objectId": "27d931d1-efbd-a7d5-4487-54a8f516a34c",
+          "itemKey": "imaging-dicom-patch-file-bronze-ingestion-notebook",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_imaging_dicom_patch_file_bronze_ingestion",
+          "version": "1.3.0",
+          "itemType": "Notebook"
+        },
+        "imaging-with-clinical-foundation-ingestion-pipeline": {
+          "objectId": "24d2bce6-02e6-ab9d-45ad-06b6db9e7b27",
+          "itemKey": "imaging-with-clinical-foundation-ingestion-pipeline",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_imaging_with_clinical_foundation_ingestion",
+          "version": "1.3.0",
+          "itemType": "DataPipeline"
+        },
+        "imaging-patch-with-clinical-foundation-ingestion-pipeline": {
+          "objectId": "192a3926-dd80-879b-4f89-85683fe66845",
+          "itemKey": "imaging-patch-with-clinical-foundation-ingestion-pipeline",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_imaging_patch_with_clinical_foundation_ingestion",
+          "version": "1.3.0",
+          "itemType": "DataPipeline"
+        }
+      }
+    },
+    {
+      "name": "omop-analytics",
+      "version": "1.2.0",
+      "provisionState": "Active",
+      "deployedItems": {
+        "omop-lakehouse": {
+          "objectId": "f603a624-c132-b387-4e4e-eacffcfa99af",
+          "itemKey": "omop-lakehouse",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_gold_omop",
+          "version": "1.0.0",
+          "itemType": "Lakehouse"
+        },
+        "drug-exposure-insights-notebook": {
+          "objectId": "9e6e37f8-1693-b2e3-4c8e-7415d20f6f6a",
+          "itemKey": "drug-exposure-insights-notebook",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_omop_drug_exposure_insights_sample",
+          "version": "1.0.0",
+          "itemType": "Notebook"
+        },
+        "drug-exposure-era-notebook": {
+          "objectId": "cadc4e65-b7fb-b56f-49c6-80176aad9435",
+          "itemKey": "drug-exposure-era-notebook",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_omop_drug_exposure_era_sample",
+          "version": "1.0.0",
+          "itemType": "Notebook"
+        },
+        "omop-semantic-model": {
+          "objectId": "2adc9369-24d7-460f-97a4-d99a49262a4c",
+          "itemKey": "omop-semantic-model",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_omop_semantic_model",
+          "version": "1.0.0",
+          "itemType": "SemanticModel"
+        },
+        "silver-omop-notebook": {
+          "objectId": "4df5c299-a7cb-afe9-4f1b-c9fc5b385717",
+          "itemKey": "silver-omop-notebook",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_omop_silver_gold_transformation",
+          "version": "1.2.0",
+          "itemType": "Notebook"
+        },
+        "omop-analytics-pipeline": {
+          "objectId": "b86b23ed-890a-b7ad-4aa8-b2312df7cf22",
+          "itemKey": "omop-analytics-pipeline",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_omop_analytics",
+          "version": "1.2.0",
+          "itemType": "DataPipeline"
+        },
+        "dm4h-omop-vocab-data": {
+          "objectId": "00000000-0000-0000-0000-000000000000",
+          "itemKey": "dm4h-omop-vocab-data",
+          "provisionState": "Active",
+          "displayName": "Vocab-HDS",
+          "version": "1.0.0",
+          "itemType": "SampleData"
+        }
+      }
+    },
+    {
+      "name": "social-determinants-of-health",
+      "version": "1.2.0",
+      "provisionState": "Active",
+      "deployedItems": {
+        "sdoh-bronze-ingestion-notebook": {
+          "objectId": "b268446c-b6d3-8554-47c2-ecf2475aac66",
+          "itemKey": "sdoh-bronze-ingestion-notebook",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_sdoh_raw_extract_bronze_ingestion",
+          "version": "1.2.0",
+          "itemType": "Notebook"
+        },
+        "sdoh-silver-ingestion-notebook": {
+          "objectId": "8caed94f-2e6c-a1bc-4903-200bca84df36",
+          "itemKey": "sdoh-silver-ingestion-notebook",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_sdoh_bronze_silver_flatten",
+          "version": "1.2.0",
+          "itemType": "Notebook"
+        },
+        "sdoh-pipelinee": {
+          "objectId": "8b0bd3df-2b9b-b4ec-49e6-b1cbd8bb5257",
+          "itemKey": "sdoh-pipelinee",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_sdoh_ingestion",
+          "version": "1.2.0",
+          "itemType": "DataPipeline"
+        },
+        "dm4h-sdoh-location-data": {
+          "objectId": "00000000-0000-0000-0000-000000000000",
+          "itemKey": "dm4h-sdoh-location-data",
+          "provisionState": "Active",
+          "displayName": "ZIPToFIPSMapping",
+          "version": "1.2.0",
+          "itemType": "SampleData"
+        }
+      }
+    },
+    {
+      "name": "claims-data-ingestion",
+      "version": "1.2.1",
+      "provisionState": "Active",
+      "deployedItems": {
+        "claims-fhir-conversion-notebook": {
+          "objectId": "63f112e4-8589-b5cf-4356-82f4714232b0",
+          "itemKey": "claims-fhir-conversion-notebook",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_claims_fhir_conversion",
+          "version": "1.2.0",
+          "itemType": "Notebook"
+        },
+        "claims-landing-zone-delta-tables-ingestion-notebook": {
+          "objectId": "a66a9685-8e9f-8358-4deb-b99d2958d83d",
+          "itemKey": "claims-landing-zone-delta-tables-ingestion-notebook",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_claims_extract_bronze_ingestion",
+          "version": "1.2.0",
+          "itemType": "Notebook"
+        },
+        "claims-data-ingestion-pipeline": {
+          "objectId": "235904dc-43aa-a939-4235-396e9739596c",
+          "itemKey": "claims-data-ingestion-pipeline",
+          "provisionState": "Active",
+          "displayName": "FLHealthcare_msft_claims_data_ingestion",
+          "version": "1.2.1",
+          "itemType": "DataPipeline"
+        }
+      }
+    }
+  ],
+  "configurationCategories": []
+}

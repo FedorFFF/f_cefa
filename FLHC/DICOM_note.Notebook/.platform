@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "DICOM_note"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fcf071e4-f09b-a07b-4467-cccf46495f13"
+  }
+}

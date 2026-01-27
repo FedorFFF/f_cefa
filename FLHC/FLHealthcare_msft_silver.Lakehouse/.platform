@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "FLHealthcare_msft_silver"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e18e4524-c2ea-879e-49cd-48cd9e2d3b3a"
+  }
+}

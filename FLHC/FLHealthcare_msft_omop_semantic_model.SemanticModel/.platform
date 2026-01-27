@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "FLHealthcare_msft_omop_semantic_model"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "49262a4c-d99a-97a4-460f-24d72adc9369"
+  }
+}

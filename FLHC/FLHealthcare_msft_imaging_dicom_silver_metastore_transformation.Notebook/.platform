@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "FLHealthcare_msft_imaging_dicom_silver_metastore_transformation"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3e4528c2-94e8-8339-473d-7277b0e45bf6"
+  }
+}

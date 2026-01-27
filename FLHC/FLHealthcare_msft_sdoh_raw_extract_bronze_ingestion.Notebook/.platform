@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "FLHealthcare_msft_sdoh_raw_extract_bronze_ingestion"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b268446c-b6d3-8554-47c2-ecf2475aac66"
+  }
+}

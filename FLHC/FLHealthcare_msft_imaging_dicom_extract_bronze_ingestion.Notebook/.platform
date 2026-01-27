@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "FLHealthcare_msft_imaging_dicom_extract_bronze_ingestion"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "19eeced5-fe80-b344-42af-7d3b8017731b"
+  }
+}

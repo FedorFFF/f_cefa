@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "FLHealthcare_msft_raw_process_movement"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "388e8ea2-2eea-8e94-47c8-434292823f01"
+  }
+}

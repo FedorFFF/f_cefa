@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "FLHealthcare_msft_claims_data_ingestion",
+    "description": "This pipeline ingests claims data into delta tables and then to ClinicalFHIR table in the bronze lakehouse, flattens the data into the silver lakehouse."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "235904dc-43aa-a939-4235-396e9739596c"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "FLHealthcare_msft_generic_dtt_transformation"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0752399b-328d-ab70-49ee-fb8a932385d8"
+  }
+}

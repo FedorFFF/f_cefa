@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "A0_SDOH_Note"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "463d1394-1ae5-9ee2-4e5c-970f898d64aa"
+  }
+}

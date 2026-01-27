@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "FLHealthcare_msft_imaging_patch_with_clinical_foundation_ingestion",
+    "description": "This pipeline ingests the Imaging PATCH ndjson data and the imaging DICOM data into Delta tables in the bronze lakehouse, flattens the data into the silver lakehouse."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "192a3926-dd80-879b-4f89-85683fe66845"
+  }
+}
