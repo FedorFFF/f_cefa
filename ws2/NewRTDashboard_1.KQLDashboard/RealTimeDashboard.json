@@ -1,0 +1,94 @@
+{
+  "schema_version": 67,
+  "tiles": [
+    {
+      "id": "01c75561-0e33-4cfb-8e82-bbbbfa5c6d77",
+      "title": "New Tile",
+      "visualType": "pie",
+      "pageId": "bceed9fe-db42-4388-a00f-65c1da7b5fd1",
+      "layout": {
+        "width": 9,
+        "height": 7,
+        "x": 0,
+        "y": 0
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "a2ea6dfc-3ab1-49c4-873a-e4a6bde98658"
+      },
+      "visualOptions": {
+        "hideLegend": true,
+        "xColumn": null,
+        "multipleYAxes": {
+          "additional": [],
+          "showMultiplePanels": false,
+          "base": {
+            "horizontalLines": [],
+            "yAxisScale": "linear",
+            "yAxisMaximumValue": null,
+            "yAxisMinimumValue": null,
+            "columns": [],
+            "label": "",
+            "id": "-1"
+          }
+        },
+        "yColumns": null,
+        "seriesColumns": null,
+        "anomalyColumns": null,
+        "map__longitudeColumn": null,
+        "map__latitudeColumn": null,
+        "selectedDataOnLoad": {
+          "all": true,
+          "limit": 10
+        }
+      }
+    }
+  ],
+  "baseQueries": [],
+  "parameters": [
+    {
+      "kind": "duration",
+      "id": "892edd91-7241-4277-8bd8-7019079f233a",
+      "displayName": "Time range",
+      "description": "",
+      "beginVariableName": "_startTime",
+      "endVariableName": "_endTime",
+      "defaultValue": {
+        "kind": "dynamic",
+        "count": 1,
+        "unit": "hours"
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "314ed7bd-053b-4c39-836d-4beb09c4ead0",
+      "kind": "kusto-trident",
+      "scopeId": "kusto-trident",
+      "clusterUri": "",
+      "database": "9e4977df-97d9-9b5c-40f0-a0351f16a5fe",
+      "name": "RTISample",
+      "workspace": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Page 1",
+      "id": "bceed9fe-db42-4388-a00f-65c1da7b5fd1"
+    }
+  ],
+  "queries": [
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "314ed7bd-053b-4c39-836d-4beb09c4ead0"
+      },
+      "text": "// Count the data points by Neighbourhood\nBikestream\n| summarize count() by Neighbourhood\n| render piechart\n \n",
+      "id": "a2ea6dfc-3ab1-49c4-873a-e4a6bde98658",
+      "usedVariables": []
+    }
+  ]
+}
