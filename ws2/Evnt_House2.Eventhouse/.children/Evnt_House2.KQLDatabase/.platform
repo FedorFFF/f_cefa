@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "KQLDatabase",
+    "displayName": "Evnt_House2",
+    "description": "Evnt_House2"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2b771cd4-01b2-907d-4f1b-7f1fcac0a17c"
+  }
+}
