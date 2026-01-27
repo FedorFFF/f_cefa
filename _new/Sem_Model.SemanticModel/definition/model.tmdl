@@ -1,0 +1,32 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DirectLake - CEFA_Lakehouse"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DirectLakeOnOneLakeInWeb"]
+
+ref table numbers
+ref table test_simple_write
+ref table stg_temp_docket_load
+ref table a01
+ref table final_spark_test
+ref table test_from_spark
+ref table dock_spec
+ref table lock
+ref table vmax
+ref table vmax2
+ref table vmax3
+ref table vmax4
+ref table file_mapping
+ref table dummy
+ref table batches
+ref table mdfr00
+ref table mdfr_docket
+

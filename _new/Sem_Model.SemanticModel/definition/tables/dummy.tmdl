@@ -1,0 +1,20 @@
+table dummy
+	lineageTag: be9f0813-e1ad-45a5-831e-9cae4285fd08
+	sourceLineageTag: [etl].[dummy]
+
+	column process_name
+		dataType: string
+		lineageTag: 0fd10228-c2b2-4c2b-a87e-49c83364199f
+		sourceLineageTag: process_name
+		summarizeBy: none
+		sourceColumn: process_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dummy = entity
+		mode: directLake
+		source
+			entityName: dummy
+			schemaName: etl
+			expressionSource: 'DirectLake - CEFA_Lakehouse'
+

@@ -1,0 +1,29 @@
+table vmax4
+	lineageTag: 720b59eb-4a9c-4b45-98cb-21bdf0ca91fc
+	sourceLineageTag: [lnd].[vmax4]
+
+	column slong
+		dataType: string
+		lineageTag: 4fc54d49-ba3b-4e97-9ba0-269ae4c89a13
+		sourceLineageTag: slong
+		summarizeBy: none
+		sourceColumn: slong
+
+		annotation SummarizationSetBy = Automatic
+
+	column sf_src_file_name
+		dataType: string
+		lineageTag: db305126-263b-409b-be5b-d49686f3f89c
+		sourceLineageTag: sf_src_file_name
+		summarizeBy: none
+		sourceColumn: sf_src_file_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vmax4 = entity
+		mode: directLake
+		source
+			entityName: vmax4
+			schemaName: lnd
+			expressionSource: 'DirectLake - CEFA_Lakehouse'
+

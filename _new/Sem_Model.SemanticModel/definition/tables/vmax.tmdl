@@ -1,0 +1,20 @@
+table vmax
+	lineageTag: 42bb8d20-4010-4606-acdf-3b2658359d2e
+	sourceLineageTag: [lnd].[vmax]
+
+	column slong
+		dataType: string
+		lineageTag: d5a03f27-9101-498a-9695-909ccf80334e
+		sourceLineageTag: slong
+		summarizeBy: none
+		sourceColumn: slong
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vmax = entity
+		mode: directLake
+		source
+			entityName: vmax
+			schemaName: lnd
+			expressionSource: 'DirectLake - CEFA_Lakehouse'
+

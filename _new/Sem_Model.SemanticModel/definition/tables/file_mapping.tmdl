@@ -1,0 +1,47 @@
+table file_mapping
+	lineageTag: 92178a0b-82d8-479c-9c12-38ad627bad4d
+	sourceLineageTag: [etl].[file_mapping]
+
+	column src_file_folder
+		dataType: string
+		lineageTag: a82a8349-6503-4928-b0f6-1919b8978c5a
+		sourceLineageTag: src_file_folder
+		summarizeBy: none
+		sourceColumn: src_file_folder
+
+		annotation SummarizationSetBy = Automatic
+
+	column src_file_mask
+		dataType: string
+		lineageTag: 1135f950-68b8-427b-bb22-bc4bbbb011fc
+		sourceLineageTag: src_file_mask
+		summarizeBy: none
+		sourceColumn: src_file_mask
+
+		annotation SummarizationSetBy = Automatic
+
+	column trg_scheme
+		dataType: string
+		lineageTag: 8d7cc01e-4ed3-456c-9ec3-6ed2d31546b5
+		sourceLineageTag: trg_scheme
+		summarizeBy: none
+		sourceColumn: trg_scheme
+
+		annotation SummarizationSetBy = Automatic
+
+	column trg_table
+		dataType: string
+		lineageTag: 0aa2c605-40e2-496d-91c1-1198f0d3ccdd
+		sourceLineageTag: trg_table
+		summarizeBy: none
+		sourceColumn: trg_table
+
+		annotation SummarizationSetBy = Automatic
+
+	partition file_mapping = entity
+		mode: directLake
+		source
+			entityName: file_mapping
+			schemaName: etl
+			expressionSource: 'DirectLake - CEFA_Lakehouse'
+

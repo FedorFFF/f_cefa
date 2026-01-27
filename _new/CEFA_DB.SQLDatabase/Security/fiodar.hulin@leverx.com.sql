@@ -1,0 +1,6 @@
+CREATE USER [fiodar.hulin@leverx.com]
+    WITH SID = 0xABC9BD7FB1C8704DA02DAA25D2B61F99, TYPE = E;
+
+
+GO
+

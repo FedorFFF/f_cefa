@@ -1,0 +1,51 @@
+{
+  "config": "{\"version\":\"5.69\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY25SU12\",\"type\":2,\"version\":{\"visual\":\"2.5.0\",\"report\":\"3.1.0\",\"page\":\"2.3.0\"}}},\"activeSectionIndex\":0,\"defaultDrillFilterOtherVisuals\":true,\"linguisticSchemaSyncVersion\":0,\"settings\":{\"useNewFilterPaneExperience\":true,\"allowChangeFilterTypes\":true,\"useStylableVisualContainerHeader\":true,\"queryLimitOption\":6,\"useEnhancedTooltips\":true,\"exportDataMode\":1,\"useDefaultAggregateDisplayName\":true},\"objects\":{\"section\":[{\"properties\":{\"verticalAlignment\":{\"expr\":{\"Literal\":{\"Value\":\"'Top'\"}}}}}]}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "CY25SU12",
+            "path": "BaseThemes/CY25SU12.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "Page 1",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "d7357b101c9a3d41c7c4",
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"9379f72a509cd8b90026\",\"layouts\":[{\"id\":0,\"position\":{\"x\":10.562145435791646,\"y\":0,\"z\":0,\"width\":567.7153171738009,\"height\":279.8968540484786,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"mdfr_docket.agency_code\"},{\"queryRef\":\"mdfr_docket.cit_ref_id\"},{\"queryRef\":\"mdfr_docket.attorney_id\"},{\"queryRef\":\"mdfr_docket.case_status\"},{\"queryRef\":\"Sum(mdfr_docket.sf_batch_id)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"m\",\"Entity\":\"mdfr_docket\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"agency_code\"},\"Name\":\"mdfr_docket.agency_code\",\"NativeReferenceName\":\"agency_code\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"cit_ref_id\"},\"Name\":\"mdfr_docket.cit_ref_id\",\"NativeReferenceName\":\"cit_ref_id\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"attorney_id\"},\"Name\":\"mdfr_docket.attorney_id\",\"NativeReferenceName\":\"attorney_id\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"case_status\"},\"Name\":\"mdfr_docket.case_status\",\"NativeReferenceName\":\"case_status\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"sf_batch_id\"}},\"Function\":0},\"Name\":\"Sum(mdfr_docket.sf_batch_id)\",\"NativeReferenceName\":\"Sum of sf_batch_id\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 279.90,
+          "width": 567.72,
+          "x": 10.56,
+          "y": 0.00,
+          "z": 0.00
+        },
+        {
+          "config": "{\"name\":\"a91b918d016e6b9d2bd4\",\"layouts\":[{\"id\":0,\"position\":{\"x\":11,\"y\":290,\"width\":568,\"height\":280,\"z\":1,\"tabOrder\":1}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"dock_spec.continuance_count\"},{\"queryRef\":\"dock_spec.doc_spec\"},{\"queryRef\":\"Sum(dock_spec.sf_batch_id)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"dock_spec\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"continuance_count\"},\"Name\":\"dock_spec.continuance_count\",\"NativeReferenceName\":\"continuance_count\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"doc_spec\"},\"Name\":\"dock_spec.doc_spec\",\"NativeReferenceName\":\"doc_spec\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"sf_batch_id\"}},\"Function\":0},\"Name\":\"Sum(dock_spec.sf_batch_id)\",\"NativeReferenceName\":\"Sum of sf_batch_id\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 280.00,
+          "width": 568.00,
+          "x": 11.00,
+          "y": 290.00,
+          "z": 1.00
+        }
+      ],
+      "width": 1280.00
+    }
+  ]
+}

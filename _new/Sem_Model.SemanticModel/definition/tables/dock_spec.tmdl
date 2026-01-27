@@ -1,0 +1,111 @@
+table dock_spec
+	lineageTag: 3ea6316e-0ee4-4f8e-955e-ca98e1f7143d
+	sourceLineageTag: [lnd].[dock_spec]
+
+	column record_type
+		dataType: string
+		lineageTag: ce8c1bdb-63a2-487f-bfcf-70ca2eed44ee
+		sourceLineageTag: record_type
+		summarizeBy: none
+		sourceColumn: record_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column docket_num
+		dataType: string
+		lineageTag: f3dd23dd-79a2-43b6-9b49-4b6dab6dcdf5
+		sourceLineageTag: docket_num
+		summarizeBy: none
+		sourceColumn: docket_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column doc_spec
+		dataType: string
+		lineageTag: dde19476-a0d2-4336-b240-b02c000a663f
+		sourceLineageTag: doc_spec
+		summarizeBy: none
+		sourceColumn: doc_spec
+
+		annotation SummarizationSetBy = Automatic
+
+	column spec_time
+		dataType: string
+		lineageTag: a0d4b2f3-1c17-4139-ae6a-56c71343391f
+		sourceLineageTag: spec_time
+		summarizeBy: none
+		sourceColumn: spec_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column dock_cnt
+		dataType: string
+		lineageTag: 387e3513-a84b-45c5-8562-98e03f809d77
+		sourceLineageTag: dock_cnt
+		summarizeBy: none
+		sourceColumn: dock_cnt
+
+		annotation SummarizationSetBy = Automatic
+
+	column dock_sum
+		dataType: string
+		lineageTag: f372d838-0d93-47b3-bed8-d9072e29c99a
+		sourceLineageTag: dock_sum
+		summarizeBy: none
+		sourceColumn: dock_sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column continuance_count
+		dataType: string
+		lineageTag: 5f1d8e57-8fe2-4f2a-99d1-1926b16a9285
+		sourceLineageTag: continuance_count
+		summarizeBy: none
+		sourceColumn: continuance_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_action_date
+		dataType: string
+		lineageTag: 7c2b8bbd-86b6-4edb-850b-09e341359c91
+		sourceLineageTag: last_action_date
+		summarizeBy: none
+		sourceColumn: last_action_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column system_ts
+		dataType: string
+		lineageTag: 61610294-b393-446a-93dd-a485c85d2218
+		sourceLineageTag: system_ts
+		summarizeBy: none
+		sourceColumn: system_ts
+
+		annotation SummarizationSetBy = Automatic
+
+	column sf_batch_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e867693-773b-4e1a-81c3-2a53f5cbc352
+		sourceLineageTag: sf_batch_id
+		summarizeBy: sum
+		sourceColumn: sf_batch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sf_src_file_name
+		dataType: string
+		lineageTag: f27a9e00-262a-43a7-b41a-f0b1bb2f291d
+		sourceLineageTag: sf_src_file_name
+		summarizeBy: none
+		sourceColumn: sf_src_file_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dock_spec = entity
+		mode: directLake
+		source
+			entityName: dock_spec
+			schemaName: lnd
+			expressionSource: 'DirectLake - CEFA_Lakehouse'
+
