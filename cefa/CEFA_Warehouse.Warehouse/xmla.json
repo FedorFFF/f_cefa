@@ -1,0 +1,5343 @@
+{
+  "name": "{{Dataset_Name}}",
+  "compatibilityLevel": 1604,
+  "model": {
+    "name": "{{Dataset_Name}}",
+    "culture": "en-US",
+    "collation": "Latin1_General_100_BIN2_UTF8",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Sales",
+        "sourceLineageTag": "[dbo].[Sales]",
+        "columns": [
+          {
+            "name": "SaleID",
+            "dataType": "int64",
+            "sourceColumn": "SaleID",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "SaleID",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "CustomerID",
+            "dataType": "int64",
+            "sourceColumn": "CustomerID",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "CustomerID",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "SaleDate",
+            "dataType": "dateTime",
+            "sourceColumn": "SaleDate",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "SaleDate",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Amount",
+            "dataType": "decimal",
+            "sourceColumn": "Amount",
+            "sourceProviderType": "decimal",
+            "sourceLineageTag": "Amount",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "Sales",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "Sales_CTAS",
+        "sourceLineageTag": "[dbo].[Sales_CTAS]",
+        "columns": [
+          {
+            "name": "SaleID",
+            "dataType": "int64",
+            "sourceColumn": "SaleID",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "SaleID",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "CustomerID",
+            "dataType": "int64",
+            "sourceColumn": "CustomerID",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "CustomerID",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "SaleDate",
+            "dataType": "dateTime",
+            "sourceColumn": "SaleDate",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "SaleDate",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Amount",
+            "dataType": "decimal",
+            "sourceColumn": "Amount",
+            "sourceProviderType": "decimal",
+            "sourceLineageTag": "Amount",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "Sales_CTAS",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "Sales_TEMP",
+        "sourceLineageTag": "[dbo].[Sales_TEMP]",
+        "columns": [
+          {
+            "name": "SaleID",
+            "dataType": "int64",
+            "sourceColumn": "SaleID",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "SaleID",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "CustomerID",
+            "dataType": "int64",
+            "sourceColumn": "CustomerID",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "CustomerID",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "SaleDate",
+            "dataType": "dateTime",
+            "sourceColumn": "SaleDate",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "SaleDate",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Amount",
+            "dataType": "decimal",
+            "sourceColumn": "Amount",
+            "sourceProviderType": "decimal",
+            "sourceLineageTag": "Amount",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "Sales_TEMP",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "Trip",
+        "sourceLineageTag": "[dbo].[Trip]",
+        "columns": [
+          {
+            "name": "TripID",
+            "dataType": "int64",
+            "sourceColumn": "TripID",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "TripID",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "DateID",
+            "dataType": "int64",
+            "sourceColumn": "DateID",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "DateID",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "MedallionID",
+            "dataType": "int64",
+            "sourceColumn": "MedallionID",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "MedallionID",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "HackneyLicenseID",
+            "dataType": "int64",
+            "sourceColumn": "HackneyLicenseID",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "HackneyLicenseID",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "PickupTimeID",
+            "dataType": "int64",
+            "sourceColumn": "PickupTimeID",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "PickupTimeID",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "DropoffTimeID",
+            "dataType": "int64",
+            "sourceColumn": "DropoffTimeID",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "DropoffTimeID",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "Trip",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "big",
+        "sourceLineageTag": "[dbo].[big]",
+        "columns": [
+          {
+            "name": "ID1",
+            "dataType": "int64",
+            "sourceColumn": "ID1",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "ID1",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "ID2",
+            "dataType": "int64",
+            "sourceColumn": "ID2",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "ID2",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "MathValue",
+            "dataType": "double",
+            "sourceColumn": "MathValue",
+            "sourceProviderType": "float",
+            "sourceLineageTag": "MathValue",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "HashValue",
+            "sourceColumn": "HashValue",
+            "sourceProviderType": "varbinary",
+            "sourceLineageTag": "HashValue",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "CreatedAt",
+            "dataType": "dateTime",
+            "sourceColumn": "CreatedAt",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "CreatedAt",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "big",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "big_sorted",
+        "sourceLineageTag": "[dbo].[big_sorted]",
+        "columns": [
+          {
+            "name": "ID1",
+            "dataType": "int64",
+            "sourceColumn": "ID1",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "ID1",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "ID2",
+            "dataType": "int64",
+            "sourceColumn": "ID2",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "ID2",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "MathValue",
+            "dataType": "double",
+            "sourceColumn": "MathValue",
+            "sourceProviderType": "float",
+            "sourceLineageTag": "MathValue",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "HashValue",
+            "sourceColumn": "HashValue",
+            "sourceProviderType": "varbinary",
+            "sourceLineageTag": "HashValue",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "CreatedAt",
+            "dataType": "dateTime",
+            "sourceColumn": "CreatedAt",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "CreatedAt",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "big_sorted",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "bing_covid19_data_2022",
+        "sourceLineageTag": "[dbo].[bing_covid19_data_2022]",
+        "columns": [
+          {
+            "name": "id",
+            "dataType": "int64",
+            "sourceColumn": "id",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "id",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "updated",
+            "dataType": "dateTime",
+            "sourceColumn": "updated",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "updated",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "confirmed",
+            "dataType": "int64",
+            "sourceColumn": "confirmed",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "confirmed",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "confirmed_change",
+            "dataType": "int64",
+            "sourceColumn": "confirmed_change",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "confirmed_change",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "deaths",
+            "dataType": "int64",
+            "sourceColumn": "deaths",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "deaths",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "deaths_change",
+            "dataType": "int64",
+            "sourceColumn": "deaths_change",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "deaths_change",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "recovered",
+            "dataType": "int64",
+            "sourceColumn": "recovered",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "recovered",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "recovered_change",
+            "dataType": "int64",
+            "sourceColumn": "recovered_change",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "recovered_change",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "latitude",
+            "dataType": "double",
+            "sourceColumn": "latitude",
+            "sourceProviderType": "float",
+            "sourceLineageTag": "latitude",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "longitude",
+            "dataType": "double",
+            "sourceColumn": "longitude",
+            "sourceProviderType": "float",
+            "sourceLineageTag": "longitude",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "iso2",
+            "dataType": "string",
+            "sourceColumn": "iso2",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "iso2",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "iso3",
+            "dataType": "string",
+            "sourceColumn": "iso3",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "iso3",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "country_region",
+            "dataType": "string",
+            "sourceColumn": "country_region",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "country_region",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "admin_region_1",
+            "dataType": "string",
+            "sourceColumn": "admin_region_1",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "admin_region_1",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "iso_subdivision",
+            "dataType": "string",
+            "sourceColumn": "iso_subdivision",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "iso_subdivision",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "admin_region_2",
+            "dataType": "string",
+            "sourceColumn": "admin_region_2",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "admin_region_2",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "load_time",
+            "dataType": "dateTime",
+            "sourceColumn": "load_time",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "load_time",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "bing_covid19_data_2022",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "covid",
+        "sourceLineageTag": "[dbo].[covid]",
+        "columns": [
+          {
+            "name": "id",
+            "dataType": "int64",
+            "sourceColumn": "id",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "id",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "updated",
+            "dataType": "dateTime",
+            "sourceColumn": "updated",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "updated",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "confirmed",
+            "dataType": "int64",
+            "sourceColumn": "confirmed",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "confirmed",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "confirmed_change",
+            "dataType": "int64",
+            "sourceColumn": "confirmed_change",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "confirmed_change",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "deaths",
+            "dataType": "int64",
+            "sourceColumn": "deaths",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "deaths",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "deaths_change",
+            "dataType": "int64",
+            "sourceColumn": "deaths_change",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "deaths_change",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "recovered",
+            "dataType": "int64",
+            "sourceColumn": "recovered",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "recovered",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "recovered_change",
+            "dataType": "int64",
+            "sourceColumn": "recovered_change",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "recovered_change",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "latitude",
+            "dataType": "double",
+            "sourceColumn": "latitude",
+            "sourceProviderType": "float",
+            "sourceLineageTag": "latitude",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "longitude",
+            "dataType": "double",
+            "sourceColumn": "longitude",
+            "sourceProviderType": "float",
+            "sourceLineageTag": "longitude",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "iso2",
+            "dataType": "string",
+            "sourceColumn": "iso2",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "iso2",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "iso3",
+            "dataType": "string",
+            "sourceColumn": "iso3",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "iso3",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "country_region",
+            "dataType": "string",
+            "sourceColumn": "country_region",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "country_region",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "admin_region_1",
+            "dataType": "string",
+            "sourceColumn": "admin_region_1",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "admin_region_1",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "iso_subdivision",
+            "dataType": "string",
+            "sourceColumn": "iso_subdivision",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "iso_subdivision",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "admin_region_2",
+            "dataType": "string",
+            "sourceColumn": "admin_region_2",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "admin_region_2",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "load_time",
+            "dataType": "dateTime",
+            "sourceColumn": "load_time",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "load_time",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "covid",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "covid_csv",
+        "sourceLineageTag": "[dbo].[covid_csv]",
+        "columns": [
+          {
+            "name": "id",
+            "dataType": "int64",
+            "sourceColumn": "id",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "id",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "updated",
+            "dataType": "dateTime",
+            "sourceColumn": "updated",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "updated",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "confirmed",
+            "dataType": "int64",
+            "sourceColumn": "confirmed",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "confirmed",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "confirmed_change",
+            "dataType": "int64",
+            "sourceColumn": "confirmed_change",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "confirmed_change",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "deaths",
+            "dataType": "int64",
+            "sourceColumn": "deaths",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "deaths",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "deaths_change",
+            "dataType": "int64",
+            "sourceColumn": "deaths_change",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "deaths_change",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "recovered",
+            "dataType": "int64",
+            "sourceColumn": "recovered",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "recovered",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "recovered_change",
+            "dataType": "int64",
+            "sourceColumn": "recovered_change",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "recovered_change",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "latitude",
+            "dataType": "string",
+            "sourceColumn": "latitude",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "latitude",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "longitude",
+            "dataType": "string",
+            "sourceColumn": "longitude",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "longitude",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "iso2",
+            "dataType": "string",
+            "sourceColumn": "iso2",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "iso2",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "iso3",
+            "dataType": "string",
+            "sourceColumn": "iso3",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "iso3",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "country_region",
+            "dataType": "string",
+            "sourceColumn": "country_region",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "country_region",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "admin_region_1",
+            "dataType": "string",
+            "sourceColumn": "admin_region_1",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "admin_region_1",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "iso_subdivision",
+            "dataType": "string",
+            "sourceColumn": "iso_subdivision",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "iso_subdivision",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "admin_region_2",
+            "dataType": "string",
+            "sourceColumn": "admin_region_2",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "admin_region_2",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "load_time",
+            "dataType": "dateTime",
+            "sourceColumn": "load_time",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "load_time",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "covid_csv",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "covid_json",
+        "sourceLineageTag": "[dbo].[covid_json]",
+        "columns": [
+          {
+            "name": "id",
+            "dataType": "int64",
+            "sourceColumn": "id",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "id",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "updated",
+            "dataType": "dateTime",
+            "sourceColumn": "updated",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "updated",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "confirmed",
+            "dataType": "int64",
+            "sourceColumn": "confirmed",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "confirmed",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "deaths",
+            "dataType": "int64",
+            "sourceColumn": "deaths",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "deaths",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "country_region",
+            "dataType": "string",
+            "sourceColumn": "country_region",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "country_region",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "load_time",
+            "dataType": "dateTime",
+            "sourceColumn": "load_time",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "load_time",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "confirmed_change",
+            "dataType": "int64",
+            "sourceColumn": "confirmed_change",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "confirmed_change",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "deaths_change",
+            "dataType": "int64",
+            "sourceColumn": "deaths_change",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "deaths_change",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "recovered",
+            "dataType": "int64",
+            "sourceColumn": "recovered",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "recovered",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "recovered_change",
+            "dataType": "int64",
+            "sourceColumn": "recovered_change",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "recovered_change",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "covid_json",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "covid_optimized",
+        "sourceLineageTag": "[dbo].[covid_optimized]",
+        "columns": [
+          {
+            "name": "id",
+            "dataType": "int64",
+            "sourceColumn": "id",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "id",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "updated",
+            "dataType": "dateTime",
+            "sourceColumn": "updated",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "updated",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "confirmed",
+            "dataType": "int64",
+            "sourceColumn": "confirmed",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "confirmed",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "confirmed_change",
+            "dataType": "double",
+            "sourceColumn": "confirmed_change",
+            "sourceProviderType": "float",
+            "sourceLineageTag": "confirmed_change",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "deaths",
+            "dataType": "double",
+            "sourceColumn": "deaths",
+            "sourceProviderType": "float",
+            "sourceLineageTag": "deaths",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "iso2",
+            "dataType": "string",
+            "sourceColumn": "iso2",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "iso2",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "iso3",
+            "dataType": "string",
+            "sourceColumn": "iso3",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "iso3",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "country_region",
+            "dataType": "string",
+            "sourceColumn": "country_region",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "country_region",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "admin_region_1",
+            "dataType": "string",
+            "sourceColumn": "admin_region_1",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "admin_region_1",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "load_time",
+            "dataType": "dateTime",
+            "sourceColumn": "load_time",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "load_time",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "covid_optimized",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "dim_date",
+        "sourceLineageTag": "[dbo].[dim_date]",
+        "columns": [
+          {
+            "name": "full_date",
+            "dataType": "dateTime",
+            "sourceColumn": "full_date",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "full_date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "day_of_week",
+            "dataType": "int64",
+            "sourceColumn": "day_of_week",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "day_of_week",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "day_name",
+            "dataType": "string",
+            "sourceColumn": "day_name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "day_name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "day_of_month",
+            "dataType": "int64",
+            "sourceColumn": "day_of_month",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "day_of_month",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "month_num",
+            "dataType": "int64",
+            "sourceColumn": "month_num",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "month_num",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "month_name",
+            "dataType": "string",
+            "sourceColumn": "month_name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "month_name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "quarter",
+            "dataType": "int64",
+            "sourceColumn": "quarter",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "quarter",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "year",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "is_weekend",
+            "dataType": "boolean",
+            "sourceColumn": "is_weekend",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "bit",
+            "sourceLineageTag": "is_weekend",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "is_holiday",
+            "dataType": "boolean",
+            "sourceColumn": "is_holiday",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "bit",
+            "sourceLineageTag": "is_holiday",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "date_id",
+            "dataType": "int64",
+            "sourceColumn": "date_id",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "date_id",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "dim_date",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "dim_product",
+        "sourceLineageTag": "[dbo].[dim_product]",
+        "columns": [
+          {
+            "name": "product_id",
+            "dataType": "int64",
+            "sourceColumn": "product_id",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "product_id",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "product_num",
+            "dataType": "int64",
+            "sourceColumn": "product_num",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "product_num",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "product_name",
+            "dataType": "string",
+            "sourceColumn": "product_name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "product_name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "category",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "brand",
+            "dataType": "string",
+            "sourceColumn": "brand",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "brand",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "price",
+            "dataType": "double",
+            "sourceColumn": "price",
+            "sourceProviderType": "decimal",
+            "sourceLineageTag": "price",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "hash_diff",
+            "sourceColumn": "hash_diff",
+            "sourceProviderType": "varbinary",
+            "sourceLineageTag": "hash_diff",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "valid_from",
+            "dataType": "dateTime",
+            "sourceColumn": "valid_from",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "valid_from",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "valid_to",
+            "dataType": "dateTime",
+            "sourceColumn": "valid_to",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "valid_to",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "is_current",
+            "dataType": "boolean",
+            "sourceColumn": "is_current",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "bit",
+            "sourceLineageTag": "is_current",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "is_deleted",
+            "dataType": "boolean",
+            "sourceColumn": "is_deleted",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "bit",
+            "sourceLineageTag": "is_deleted",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "dim_product",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "fact_1",
+        "sourceLineageTag": "[dbo].[fact_1]",
+        "columns": [
+          {
+            "name": "sales_id",
+            "dataType": "int64",
+            "sourceColumn": "sales_id",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "sales_id",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "date_id",
+            "dataType": "int64",
+            "sourceColumn": "date_id",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "date_id",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "product_id",
+            "dataType": "int64",
+            "sourceColumn": "product_id",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "product_id",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "qty",
+            "dataType": "int64",
+            "sourceColumn": "qty",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "qty",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "price_unit",
+            "dataType": "double",
+            "sourceColumn": "price_unit",
+            "sourceProviderType": "decimal",
+            "sourceLineageTag": "price_unit",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "sum_total",
+            "dataType": "double",
+            "sourceColumn": "sum_total",
+            "sourceProviderType": "decimal",
+            "sourceLineageTag": "sum_total",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "sum_discount",
+            "dataType": "double",
+            "sourceColumn": "sum_discount",
+            "sourceProviderType": "decimal",
+            "sourceLineageTag": "sum_discount",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "perc_margin",
+            "dataType": "decimal",
+            "sourceColumn": "perc_margin",
+            "sourceProviderType": "decimal",
+            "sourceLineageTag": "perc_margin",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "fact_1",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "infections_by_month_2022",
+        "sourceLineageTag": "[dbo].[infections_by_month_2022]",
+        "columns": [
+          {
+            "name": "country_region",
+            "dataType": "string",
+            "sourceColumn": "country_region",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "country_region",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "month",
+            "dataType": "int64",
+            "sourceColumn": "month",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "month",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "confirmed_sum",
+            "dataType": "int64",
+            "sourceColumn": "confirmed_sum",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "confirmed_sum",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "infections_by_month_2022",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "stg_product",
+        "sourceLineageTag": "[dbo].[stg_product]",
+        "columns": [
+          {
+            "name": "product_num",
+            "dataType": "int64",
+            "sourceColumn": "product_num",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "product_num",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "product_name",
+            "dataType": "string",
+            "sourceColumn": "product_name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "product_name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "category",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "brand",
+            "dataType": "string",
+            "sourceColumn": "brand",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "brand",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "price",
+            "dataType": "double",
+            "sourceColumn": "price",
+            "sourceProviderType": "decimal",
+            "sourceLineageTag": "price",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "stg_product",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "v_covid",
+        "sourceLineageTag": "[dbo].[v_covid]",
+        "columns": [
+          {
+            "name": "id",
+            "dataType": "int64",
+            "sourceColumn": "id",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "id",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "updated",
+            "dataType": "dateTime",
+            "sourceColumn": "updated",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "updated",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "confirmed",
+            "dataType": "int64",
+            "sourceColumn": "confirmed",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "confirmed",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "confirmed_change",
+            "dataType": "double",
+            "sourceColumn": "confirmed_change",
+            "sourceProviderType": "float",
+            "sourceLineageTag": "confirmed_change",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "deaths",
+            "dataType": "double",
+            "sourceColumn": "deaths",
+            "sourceProviderType": "float",
+            "sourceLineageTag": "deaths",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "iso2",
+            "dataType": "string",
+            "sourceColumn": "iso2",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "iso2",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "iso3",
+            "dataType": "string",
+            "sourceColumn": "iso3",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "iso3",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "country_region",
+            "dataType": "string",
+            "sourceColumn": "country_region",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "country_region",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "admin_region_1",
+            "dataType": "string",
+            "sourceColumn": "admin_region_1",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "admin_region_1",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "load_time",
+            "dataType": "dateTime",
+            "sourceColumn": "load_time",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "load_time",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "v_covid",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "batches",
+        "sourceLineageTag": "[etl].[batches]",
+        "columns": [
+          {
+            "name": "sf_batch_id",
+            "dataType": "int64",
+            "sourceColumn": "sf_batch_id",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "sf_batch_id",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "process_name",
+            "dataType": "string",
+            "sourceColumn": "process_name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "process_name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "stage_name",
+            "dataType": "string",
+            "sourceColumn": "stage_name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "stage_name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "batch_status",
+            "dataType": "int64",
+            "sourceColumn": "batch_status",
+            "formatString": "0",
+            "sourceProviderType": "smallint",
+            "sourceLineageTag": "batch_status",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "is_success",
+            "dataType": "boolean",
+            "sourceColumn": "is_success",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "bit",
+            "sourceLineageTag": "is_success",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "dtm_start",
+            "dataType": "dateTime",
+            "sourceColumn": "dtm_start",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "dtm_start",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "dtm_end",
+            "dataType": "dateTime",
+            "sourceColumn": "dtm_end",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "dtm_end",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "sf_user_id",
+            "dataType": "string",
+            "sourceColumn": "sf_user_id",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "sf_user_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "pipeline_run_id",
+            "dataType": "string",
+            "sourceColumn": "pipeline_run_id",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "pipeline_run_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "src_file_name",
+            "dataType": "string",
+            "sourceColumn": "src_file_name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "src_file_name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "cnt_ins_rows",
+            "dataType": "int64",
+            "sourceColumn": "cnt_ins_rows",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "cnt_ins_rows",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "cnt_upd_rows",
+            "dataType": "int64",
+            "sourceColumn": "cnt_upd_rows",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "cnt_upd_rows",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "cnt_del_rows",
+            "dataType": "int64",
+            "sourceColumn": "cnt_del_rows",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "cnt_del_rows",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "batches",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "etl"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "dummy",
+        "sourceLineageTag": "[etl].[dummy]",
+        "columns": [
+          {
+            "name": "process_name",
+            "dataType": "string",
+            "sourceColumn": "process_name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "process_name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "dummy",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "etl"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "file_mapping",
+        "sourceLineageTag": "[etl].[file_mapping]",
+        "columns": [
+          {
+            "name": "src_file_folder",
+            "dataType": "string",
+            "sourceColumn": "src_file_folder",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "src_file_folder",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "src_file_mask",
+            "dataType": "string",
+            "sourceColumn": "src_file_mask",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "src_file_mask",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "trg_scheme",
+            "dataType": "string",
+            "sourceColumn": "trg_scheme",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "trg_scheme",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "trg_table",
+            "dataType": "string",
+            "sourceColumn": "trg_table",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "trg_table",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "file_mapping",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "etl"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "lock",
+        "sourceLineageTag": "[etl].[lock]",
+        "columns": [
+          {
+            "name": "lock_id",
+            "dataType": "int64",
+            "sourceColumn": "lock_id",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "lock_id",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "dtm_lock",
+            "dataType": "dateTime",
+            "sourceColumn": "dtm_lock",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "dtm_lock",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "process_name",
+            "dataType": "string",
+            "sourceColumn": "process_name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "process_name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "num_session",
+            "dataType": "int64",
+            "sourceColumn": "num_session",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "num_session",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "last_batch_id",
+            "dataType": "int64",
+            "sourceColumn": "last_batch_id",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "last_batch_id",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "temp_column",
+            "dataType": "int64",
+            "sourceColumn": "temp_column",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "temp_column",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "lock",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "etl"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "numbers",
+        "sourceLineageTag": "[etl].[numbers]",
+        "columns": [
+          {
+            "name": "id",
+            "dataType": "int64",
+            "sourceColumn": "id",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "id",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "numbers",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "etl"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "a00",
+        "sourceLineageTag": "[lnd2].[a00]",
+        "columns": [
+          {
+            "name": "c",
+            "dataType": "string",
+            "sourceColumn": "c",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "c",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "d",
+            "dataType": "dateTime",
+            "sourceColumn": "d",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "d",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "a00",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "lnd2"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "a1",
+        "sourceLineageTag": "[lnd2].[a1]",
+        "columns": [
+          {
+            "name": "record_type",
+            "dataType": "string",
+            "sourceColumn": "record_type",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "record_type",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "docket_num",
+            "dataType": "string",
+            "sourceColumn": "docket_num",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "docket_num",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "doc_spec",
+            "dataType": "string",
+            "sourceColumn": "doc_spec",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "doc_spec",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "spec_time",
+            "dataType": "dateTime",
+            "sourceColumn": "spec_time",
+            "formatString": "General Date",
+            "sourceProviderType": "time",
+            "sourceLineageTag": "spec_time",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "dock_cnt",
+            "dataType": "int64",
+            "sourceColumn": "dock_cnt",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "dock_cnt",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "dock_sum",
+            "dataType": "double",
+            "sourceColumn": "dock_sum",
+            "sourceProviderType": "decimal",
+            "sourceLineageTag": "dock_sum",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "continuance_count",
+            "dataType": "int64",
+            "sourceColumn": "continuance_count",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "continuance_count",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "last_action_date",
+            "dataType": "dateTime",
+            "sourceColumn": "last_action_date",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "last_action_date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "system_ts",
+            "dataType": "dateTime",
+            "sourceColumn": "system_ts",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "system_ts",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "sf_batch_id",
+            "dataType": "int64",
+            "sourceColumn": "sf_batch_id",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "sf_batch_id",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "sf_src_file_name",
+            "dataType": "string",
+            "sourceColumn": "sf_src_file_name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "sf_src_file_name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "a1",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "lnd2"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "a2",
+        "sourceLineageTag": "[lnd2].[a2]",
+        "columns": [
+          {
+            "name": "record_type",
+            "dataType": "string",
+            "sourceColumn": "record_type",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "record_type",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "docket_num",
+            "dataType": "string",
+            "sourceColumn": "docket_num",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "docket_num",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "doc_spec",
+            "dataType": "string",
+            "sourceColumn": "doc_spec",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "doc_spec",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "spec_time",
+            "dataType": "dateTime",
+            "sourceColumn": "spec_time",
+            "formatString": "General Date",
+            "sourceProviderType": "time",
+            "sourceLineageTag": "spec_time",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "dock_cnt",
+            "dataType": "int64",
+            "sourceColumn": "dock_cnt",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "dock_cnt",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "dock_sum",
+            "dataType": "double",
+            "sourceColumn": "dock_sum",
+            "sourceProviderType": "decimal",
+            "sourceLineageTag": "dock_sum",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "continuance_count",
+            "dataType": "int64",
+            "sourceColumn": "continuance_count",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "continuance_count",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "last_action_date",
+            "dataType": "dateTime",
+            "sourceColumn": "last_action_date",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "last_action_date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "system_ts",
+            "dataType": "dateTime",
+            "sourceColumn": "system_ts",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "system_ts",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "sf_batch_id",
+            "dataType": "int64",
+            "sourceColumn": "sf_batch_id",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "sf_batch_id",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "sf_src_file_name",
+            "dataType": "string",
+            "sourceColumn": "sf_src_file_name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "sf_src_file_name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "a2",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "lnd2"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "anew1",
+        "sourceLineageTag": "[lnd2].[anew1]",
+        "columns": [
+          {
+            "name": "c",
+            "dataType": "string",
+            "sourceColumn": "c",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "c",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "d",
+            "dataType": "dateTime",
+            "sourceColumn": "d",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "d",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "ddd2",
+            "dataType": "dateTime",
+            "sourceColumn": "ddd2",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "ddd2",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "anew1",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "lnd2"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "dock_spec(1)",
+        "sourceLineageTag": "[lnd2].[dock_spec]",
+        "columns": [
+          {
+            "name": "record_type",
+            "dataType": "string",
+            "sourceColumn": "record_type",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "record_type",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "docket_num",
+            "dataType": "string",
+            "sourceColumn": "docket_num",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "docket_num",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "doc_spec",
+            "dataType": "string",
+            "sourceColumn": "doc_spec",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "doc_spec",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "spec_time",
+            "dataType": "dateTime",
+            "sourceColumn": "spec_time",
+            "formatString": "General Date",
+            "sourceProviderType": "time",
+            "sourceLineageTag": "spec_time",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "dock_cnt",
+            "dataType": "int64",
+            "sourceColumn": "dock_cnt",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "dock_cnt",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "dock_sum",
+            "dataType": "double",
+            "sourceColumn": "dock_sum",
+            "sourceProviderType": "decimal",
+            "sourceLineageTag": "dock_sum",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "continuance_count",
+            "dataType": "int64",
+            "sourceColumn": "continuance_count",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "continuance_count",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "last_action_date",
+            "dataType": "dateTime",
+            "sourceColumn": "last_action_date",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "last_action_date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "system_ts",
+            "dataType": "dateTime",
+            "sourceColumn": "system_ts",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "system_ts",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "sf_batch_id",
+            "dataType": "int64",
+            "sourceColumn": "sf_batch_id",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "sf_batch_id",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "sf_src_file_name",
+            "dataType": "string",
+            "sourceColumn": "sf_src_file_name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "sf_src_file_name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "dock_spec",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "lnd2"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "dock_spec",
+        "sourceLineageTag": "[lnd].[dock_spec]",
+        "columns": [
+          {
+            "name": "record_type",
+            "dataType": "string",
+            "sourceColumn": "record_type",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "record_type",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "docket_num",
+            "dataType": "string",
+            "sourceColumn": "docket_num",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "docket_num",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "doc_spec",
+            "dataType": "string",
+            "sourceColumn": "doc_spec",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "doc_spec",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "spec_time",
+            "dataType": "string",
+            "sourceColumn": "spec_time",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "spec_time",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "dock_cnt",
+            "dataType": "string",
+            "sourceColumn": "dock_cnt",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "dock_cnt",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "dock_sum",
+            "dataType": "string",
+            "sourceColumn": "dock_sum",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "dock_sum",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "continuance_count",
+            "dataType": "string",
+            "sourceColumn": "continuance_count",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "continuance_count",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "last_action_date",
+            "dataType": "string",
+            "sourceColumn": "last_action_date",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "last_action_date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "system_ts",
+            "dataType": "string",
+            "sourceColumn": "system_ts",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "system_ts",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "sf_batch_id",
+            "dataType": "int64",
+            "sourceColumn": "sf_batch_id",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "sf_batch_id",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "sf_src_file_name",
+            "dataType": "string",
+            "sourceColumn": "sf_src_file_name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "sf_src_file_name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "dock_spec",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "lnd"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "mdfr00",
+        "sourceLineageTag": "[lnd].[mdfr00]",
+        "columns": [
+          {
+            "name": "record_type_1",
+            "dataType": "string",
+            "sourceColumn": "record_type_1",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "record_type_1",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "docket_num_2",
+            "dataType": "string",
+            "sourceColumn": "docket_num_2",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "docket_num_2",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "agency_code",
+            "dataType": "string",
+            "sourceColumn": "agency_code",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "agency_code",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "cit_ref_id",
+            "dataType": "string",
+            "sourceColumn": "cit_ref_id",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "cit_ref_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "court_date",
+            "dataType": "string",
+            "sourceColumn": "court_date",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "court_date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "court_time",
+            "dataType": "string",
+            "sourceColumn": "court_time",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "court_time",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "judge_id",
+            "dataType": "string",
+            "sourceColumn": "judge_id",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "judge_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "room_id",
+            "dataType": "string",
+            "sourceColumn": "room_id",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "room_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "hearing_type",
+            "dataType": "string",
+            "sourceColumn": "hearing_type",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "hearing_type",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "case_status",
+            "dataType": "string",
+            "sourceColumn": "case_status",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "case_status",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "attorney_id",
+            "dataType": "string",
+            "sourceColumn": "attorney_id",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "attorney_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "continuance_count",
+            "dataType": "string",
+            "sourceColumn": "continuance_count",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "continuance_count",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "last_action_date",
+            "dataType": "string",
+            "sourceColumn": "last_action_date",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "last_action_date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "system_ts",
+            "dataType": "string",
+            "sourceColumn": "system_ts",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "system_ts",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "sf_batch_id",
+            "dataType": "int64",
+            "sourceColumn": "sf_batch_id",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "sf_batch_id",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "sf_src_file_name",
+            "dataType": "string",
+            "sourceColumn": "sf_src_file_name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "sf_src_file_name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "mdfr00",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "lnd"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "mdfr_docket",
+        "sourceLineageTag": "[lnd].[mdfr_docket]",
+        "columns": [
+          {
+            "name": "record_type",
+            "dataType": "string",
+            "sourceColumn": "record_type",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "record_type",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "agency_code",
+            "dataType": "string",
+            "sourceColumn": "agency_code",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "agency_code",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "sf_batch_id",
+            "dataType": "int64",
+            "sourceColumn": "sf_batch_id",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "sf_batch_id",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "sf_src_file_name",
+            "dataType": "string",
+            "sourceColumn": "sf_src_file_name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "sf_src_file_name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "docket_num",
+            "dataType": "string",
+            "sourceColumn": "docket_num",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "docket_num",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "cit_ref_id",
+            "dataType": "string",
+            "sourceColumn": "cit_ref_id",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "cit_ref_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "court_date",
+            "dataType": "string",
+            "sourceColumn": "court_date",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "court_date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "court_time",
+            "dataType": "string",
+            "sourceColumn": "court_time",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "court_time",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "judge_id",
+            "dataType": "string",
+            "sourceColumn": "judge_id",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "judge_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "room_id",
+            "dataType": "string",
+            "sourceColumn": "room_id",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "room_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "hearing_type",
+            "dataType": "string",
+            "sourceColumn": "hearing_type",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "hearing_type",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "case_status",
+            "dataType": "string",
+            "sourceColumn": "case_status",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "case_status",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "attorney_id",
+            "dataType": "string",
+            "sourceColumn": "attorney_id",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "attorney_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "continuance_count",
+            "dataType": "string",
+            "sourceColumn": "continuance_count",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "continuance_count",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "last_action_date",
+            "dataType": "string",
+            "sourceColumn": "last_action_date",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "last_action_date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "system_ts",
+            "dataType": "string",
+            "sourceColumn": "system_ts",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "system_ts",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "mdfr_docket",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "lnd"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "mdfr_docket_D",
+        "sourceLineageTag": "[lnd].[mdfr_docket_D]",
+        "columns": [
+          {
+            "name": "record_type",
+            "dataType": "string",
+            "sourceColumn": "record_type",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "record_type",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "docket_num",
+            "dataType": "string",
+            "sourceColumn": "docket_num",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "docket_num",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "agency_code",
+            "dataType": "string",
+            "sourceColumn": "agency_code",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "agency_code",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "cit_ref_id",
+            "dataType": "string",
+            "sourceColumn": "cit_ref_id",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "cit_ref_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "court_date",
+            "dataType": "dateTime",
+            "sourceColumn": "court_date",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "court_date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "court_time",
+            "dataType": "dateTime",
+            "sourceColumn": "court_time",
+            "formatString": "General Date",
+            "sourceProviderType": "time",
+            "sourceLineageTag": "court_time",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "judge_id",
+            "dataType": "string",
+            "sourceColumn": "judge_id",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "judge_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "room_id",
+            "dataType": "string",
+            "sourceColumn": "room_id",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "room_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "hearing_type",
+            "dataType": "string",
+            "sourceColumn": "hearing_type",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "hearing_type",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "case_status",
+            "dataType": "string",
+            "sourceColumn": "case_status",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "case_status",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "attorney_id",
+            "dataType": "string",
+            "sourceColumn": "attorney_id",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "attorney_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "continuance_count",
+            "dataType": "string",
+            "sourceColumn": "continuance_count",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "continuance_count",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "last_action_date",
+            "dataType": "dateTime",
+            "sourceColumn": "last_action_date",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "last_action_date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "system_ts",
+            "dataType": "string",
+            "sourceColumn": "system_ts",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "system_ts",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "sf_batch_id",
+            "dataType": "int64",
+            "sourceColumn": "sf_batch_id",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "sf_batch_id",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "sf_src_file_name",
+            "dataType": "string",
+            "sourceColumn": "sf_src_file_name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "sf_src_file_name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "mdfr_docket_D",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "lnd"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "test_simple_write",
+        "sourceLineageTag": "[lnd].[test_simple_write]",
+        "columns": [
+          {
+            "name": "test_message",
+            "dataType": "string",
+            "sourceColumn": "test_message",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "test_message",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "test_simple_write",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "lnd"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "vmax2",
+        "sourceLineageTag": "[lnd].[vmax2]",
+        "columns": [
+          {
+            "name": "slong",
+            "dataType": "string",
+            "sourceColumn": "slong",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "slong",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "sf_batch_id",
+            "dataType": "int64",
+            "sourceColumn": "sf_batch_id",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "sf_batch_id",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "sf_src_file_name",
+            "dataType": "string",
+            "sourceColumn": "sf_src_file_name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "sf_src_file_name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "vmax2",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "lnd"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "vmax3",
+        "sourceLineageTag": "[lnd].[vmax3]",
+        "columns": [
+          {
+            "name": "slong",
+            "dataType": "string",
+            "sourceColumn": "slong",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "slong",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "sf_src_file_name",
+            "dataType": "string",
+            "sourceColumn": "sf_src_file_name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "sf_src_file_name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "vmax3",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "lnd"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "vmax4",
+        "sourceLineageTag": "[lnd].[vmax4]",
+        "columns": [
+          {
+            "name": "slong",
+            "dataType": "string",
+            "sourceColumn": "slong",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "slong",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "sf_src_file_name",
+            "dataType": "string",
+            "sourceColumn": "sf_src_file_name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "sf_src_file_name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "vmax4",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "lnd"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "vmax",
+        "sourceLineageTag": "[lnd].[vmax]",
+        "columns": [
+          {
+            "name": "slong",
+            "dataType": "string",
+            "sourceColumn": "slong",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "slong",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "vmax",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "lnd"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "vw_dock_spec_clean",
+        "sourceLineageTag": "[lnd].[vw_dock_spec_clean]",
+        "columns": [
+          {
+            "name": "record_type",
+            "dataType": "string",
+            "sourceColumn": "record_type",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "record_type",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "docket_num",
+            "dataType": "string",
+            "sourceColumn": "docket_num",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "docket_num",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "doc_spec",
+            "dataType": "string",
+            "sourceColumn": "doc_spec",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "doc_spec",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "spec_time",
+            "dataType": "string",
+            "sourceColumn": "spec_time",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "spec_time",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "dock_cnt",
+            "dataType": "int64",
+            "sourceColumn": "dock_cnt",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "dock_cnt",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "dock_sum",
+            "dataType": "double",
+            "sourceColumn": "dock_sum",
+            "sourceProviderType": "decimal",
+            "sourceLineageTag": "dock_sum",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "continuance_count",
+            "dataType": "int64",
+            "sourceColumn": "continuance_count",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "continuance_count",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "last_action_date",
+            "dataType": "dateTime",
+            "sourceColumn": "last_action_date",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "last_action_date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "system_ts",
+            "dataType": "dateTime",
+            "sourceColumn": "system_ts",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "system_ts",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "sf_batch_id",
+            "dataType": "int64",
+            "sourceColumn": "sf_batch_id",
+            "formatString": "0",
+            "sourceProviderType": "bigint",
+            "sourceLineageTag": "sf_batch_id",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "sf_src_file_name",
+            "dataType": "string",
+            "sourceColumn": "sf_src_file_name",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "sf_src_file_name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "vw_dock_spec_clean",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "lnd"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "fact_1(1)",
+        "sourceLineageTag": "[stg].[fact_1]",
+        "columns": [
+          {
+            "name": "product_num",
+            "dataType": "int64",
+            "sourceColumn": "product_num",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "product_num",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "dat_order",
+            "dataType": "dateTime",
+            "sourceColumn": "dat_order",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "dat_order",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "dat_ship",
+            "dataType": "dateTime",
+            "sourceColumn": "dat_ship",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "dat_ship",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "dat_delivery",
+            "dataType": "dateTime",
+            "sourceColumn": "dat_delivery",
+            "formatString": "General Date",
+            "sourceProviderType": "date",
+            "sourceLineageTag": "dat_delivery",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "qty",
+            "dataType": "int64",
+            "sourceColumn": "qty",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "qty",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "price_unit",
+            "dataType": "double",
+            "sourceColumn": "price_unit",
+            "sourceProviderType": "decimal",
+            "sourceLineageTag": "price_unit",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "sum_total",
+            "dataType": "double",
+            "sourceColumn": "sum_total",
+            "sourceProviderType": "decimal",
+            "sourceLineageTag": "sum_total",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "sum_discount",
+            "dataType": "double",
+            "sourceColumn": "sum_discount",
+            "sourceProviderType": "decimal",
+            "sourceLineageTag": "sum_discount",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "perc_margin",
+            "dataType": "decimal",
+            "sourceColumn": "perc_margin",
+            "sourceProviderType": "decimal",
+            "sourceLineageTag": "perc_margin",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "fact_1",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "stg"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DatabaseQuery",
+        "kind": "m",
+        "expression": "let\n    database = {{TDS_Endpoint}}\nin\n    database\n"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "SourceLineageTagType",
+        "value": "DatabaseFullyQualifiedName"
+      }
+    ]
+  }
+}

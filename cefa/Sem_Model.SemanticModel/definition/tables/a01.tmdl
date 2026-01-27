@@ -1,0 +1,156 @@
+table a01
+	lineageTag: 2ef33ffc-af7f-48ec-8463-531612be8571
+	sourceLineageTag: [dbo].[a01]
+
+	column record_type
+		dataType: string
+		lineageTag: 5d498110-76d6-4be2-8ba2-19b27d41fdf5
+		sourceLineageTag: record_type
+		summarizeBy: none
+		sourceColumn: record_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column docket_num
+		dataType: string
+		lineageTag: 000ada46-2001-4d41-a838-fa1d4b1f7a9e
+		sourceLineageTag: docket_num
+		summarizeBy: none
+		sourceColumn: docket_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column agency_code
+		dataType: string
+		lineageTag: 36e9a1ad-31cd-44b2-ae7f-eb83dbca80d2
+		sourceLineageTag: agency_code
+		summarizeBy: none
+		sourceColumn: agency_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column cit_ref_id
+		dataType: string
+		lineageTag: 9a5c7d5a-e11a-4be5-946d-386787ca9695
+		sourceLineageTag: cit_ref_id
+		summarizeBy: none
+		sourceColumn: cit_ref_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column court_date
+		dataType: string
+		lineageTag: 2daba7c3-8580-44ea-9e6b-2492979b32e8
+		sourceLineageTag: court_date
+		summarizeBy: none
+		sourceColumn: court_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column court_time
+		dataType: string
+		lineageTag: 066372a7-dc98-46ee-876d-509a929a3f42
+		sourceLineageTag: court_time
+		summarizeBy: none
+		sourceColumn: court_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column judge_id
+		dataType: string
+		lineageTag: c94b0359-1e42-4313-89ed-da97e7dcce26
+		sourceLineageTag: judge_id
+		summarizeBy: none
+		sourceColumn: judge_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column room_id
+		dataType: string
+		lineageTag: d58d37b0-2740-451e-b675-a6728964daa4
+		sourceLineageTag: room_id
+		summarizeBy: none
+		sourceColumn: room_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column hearing_type
+		dataType: string
+		lineageTag: 1cf2ac94-b0d7-47d4-b627-82871fc8e499
+		sourceLineageTag: hearing_type
+		summarizeBy: none
+		sourceColumn: hearing_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column case_status
+		dataType: string
+		lineageTag: 9f40639c-dc99-4886-89e7-110beb220b20
+		sourceLineageTag: case_status
+		summarizeBy: none
+		sourceColumn: case_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column attorney_id
+		dataType: string
+		lineageTag: 08f0e103-0d8c-4412-be58-d58e899ad780
+		sourceLineageTag: attorney_id
+		summarizeBy: none
+		sourceColumn: attorney_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column continuance_count
+		dataType: string
+		lineageTag: 502b6a7a-f057-4876-a222-3cf19b0cee02
+		sourceLineageTag: continuance_count
+		summarizeBy: none
+		sourceColumn: continuance_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_action_date
+		dataType: string
+		lineageTag: f1abffea-f8c9-440e-80a5-23f0473e8b3d
+		sourceLineageTag: last_action_date
+		summarizeBy: none
+		sourceColumn: last_action_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column system_ts
+		dataType: string
+		lineageTag: 64d71d21-3649-4d47-922c-b4302e226614
+		sourceLineageTag: system_ts
+		summarizeBy: none
+		sourceColumn: system_ts
+
+		annotation SummarizationSetBy = Automatic
+
+	column sf_batch_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b171fbc-ba4a-4bcd-9317-34e8a2713b9f
+		sourceLineageTag: sf_batch_id
+		summarizeBy: sum
+		sourceColumn: sf_batch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sf_src_file_name
+		dataType: string
+		lineageTag: 293dde75-3e4d-495c-ae27-a3c2a2735eaf
+		sourceLineageTag: sf_src_file_name
+		summarizeBy: none
+		sourceColumn: sf_src_file_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition a01 = entity
+		mode: directLake
+		source
+			entityName: a01
+			schemaName: dbo
+			expressionSource: 'DirectLake - CEFA_Lakehouse'
+

@@ -1,0 +1,20 @@
+table test_simple_write
+	lineageTag: 35dd7829-21b7-432b-869d-b0767694b1bf
+	sourceLineageTag: [lnd].[test_simple_write]
+
+	column test_message
+		dataType: string
+		lineageTag: 2ca8aed9-172f-4fcf-8913-e9147f737102
+		sourceLineageTag: test_message
+		summarizeBy: none
+		sourceColumn: test_message
+
+		annotation SummarizationSetBy = Automatic
+
+	partition test_simple_write = entity
+		mode: directLake
+		source
+			entityName: test_simple_write
+			schemaName: lnd
+			expressionSource: 'DirectLake - CEFA_Lakehouse'
+

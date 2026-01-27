@@ -1,0 +1,21 @@
+table numbers
+	lineageTag: b63c88a6-77c0-4970-8d73-d0e18770defe
+	sourceLineageTag: [etl].[numbers]
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e8f07e2-81c5-4059-abf7-cf6c87b724a8
+		sourceLineageTag: id
+		summarizeBy: sum
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition numbers = entity
+		mode: directLake
+		source
+			entityName: numbers
+			schemaName: etl
+			expressionSource: 'DirectLake - CEFA_Lakehouse'
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "pipe_copy_psv_DB"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7f52fe7e-1c19-b7b2-49fe-d7994132a512"
+  }
+}

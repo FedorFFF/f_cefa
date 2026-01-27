@@ -1,0 +1,54 @@
+[
+  {
+    "name": "a1",
+    "path": "/Tables/sch2",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/lnd2/a1",
+        "itemId": "82b89efb-b676-bcdd-4fb6-e649fc4ffbd6",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "Warehouse"
+      }
+    }
+  },
+  {
+    "name": "a00",
+    "path": "/Tables/sch2",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/lnd2/a00",
+        "itemId": "82b89efb-b676-bcdd-4fb6-e649fc4ffbd6",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "Warehouse"
+      }
+    }
+  },
+  {
+    "name": "lnd22",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/lnd2",
+        "itemId": "82b89efb-b676-bcdd-4fb6-e649fc4ffbd6",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "Warehouse"
+      }
+    }
+  },
+  {
+    "name": "etl",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/etl",
+        "itemId": "82b89efb-b676-bcdd-4fb6-e649fc4ffbd6",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "Warehouse"
+      }
+    }
+  }
+]

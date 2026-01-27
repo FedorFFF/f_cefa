@@ -1,0 +1,439 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "Copy dock_spec",
+        "description": "dock_spec with err",
+        "type": "Copy",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": [
+          {
+            "activity": "Set var_batch_id",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "DelimitedTextSource",
+            "additionalColumns": [
+              {
+                "name": "sf_src_file_name",
+                "value": "$$FILEPATH"
+              }
+            ],
+            "storeSettings": {
+              "type": "LakehouseReadSettings",
+              "recursive": false,
+              "enablePartitionDiscovery": false
+            },
+            "formatSettings": {
+              "type": "DelimitedTextReadSettings"
+            },
+            "datasetSettings": {
+              "annotations": [],
+              "connectionSettings": {
+                "name": "CEFA_Lakehouse",
+                "properties": {
+                  "annotations": [],
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "workspaceId": "cf4d96eb-99fe-401a-942b-9078f654f7c2",
+                    "artifactId": "872e97b5-207d-421c-8846-4d8b23c80f2d",
+                    "rootFolder": "Files"
+                  },
+                  "externalReferences": {
+                    "connection": "83a2d25e-2144-4ee3-be55-e75b84aa5623"
+                  }
+                }
+              },
+              "type": "DelimitedText",
+              "typeProperties": {
+                "location": {
+                  "type": "LakehouseLocation",
+                  "fileName": "MDFR2-Input-Docket-spec01-err.psv",
+                  "folderPath": "in_psv"
+                },
+                "columnDelimiter": "|",
+                "escapeChar": "\\",
+                "firstRowAsHeader": true,
+                "quoteChar": "\""
+              },
+              "schema": []
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "datasetSettings": {
+              "annotations": [],
+              "connectionSettings": {
+                "name": "CEFA_Warehouse",
+                "properties": {
+                  "annotations": [],
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "endpoint": "txevxqqrsppuve3evkv42zse3a-5ole3t76tenebfblsb4pmvhxyi.datawarehouse.fabric.microsoft.com",
+                    "artifactId": "fc4ffbd6-e649-4fb6-bcdd-b67682b89efb",
+                    "workspaceId": "cf4d96eb-99fe-401a-942b-9078f654f7c2"
+                  },
+                  "externalReferences": {
+                    "connection": "44da0cc1-5c4a-464b-abd7-8e6463501a8b"
+                  }
+                }
+              },
+              "type": "DataWarehouseTable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "lnd",
+                "table": "dock_spec"
+              }
+            }
+          },
+          "enableStaging": true,
+          "enableSkipIncompatibleRow": true,
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {
+                "source": {
+                  "name": "Record_Type",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "record_type",
+                  "physicalType": "varchar",
+                  "length": "50"
+                }
+              },
+              {
+                "source": {
+                  "name": "Docket_Num",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "docket_num",
+                  "physicalType": "varchar",
+                  "length": "100"
+                }
+              },
+              {
+                "source": {
+                  "name": "Doc_Spec",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "doc_spec",
+                  "physicalType": "varchar",
+                  "length": "100"
+                }
+              },
+              {
+                "source": {
+                  "name": "Spec_Time",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "spec_time",
+                  "physicalType": "varchar",
+                  "length": "50"
+                }
+              },
+              {
+                "source": {
+                  "name": "Dock_cnt",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "dock_cnt",
+                  "physicalType": "varchar",
+                  "length": "50"
+                }
+              },
+              {
+                "source": {
+                  "name": "Dock_Sum",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "dock_sum",
+                  "physicalType": "varchar",
+                  "length": "50"
+                }
+              },
+              {
+                "source": {
+                  "name": "Continuance_Count",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "continuance_count",
+                  "physicalType": "varchar",
+                  "length": "50"
+                }
+              },
+              {
+                "source": {
+                  "name": "Last_Action_Date",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "last_action_date",
+                  "physicalType": "varchar",
+                  "length": "50"
+                }
+              },
+              {
+                "source": {
+                  "name": "System_TS",
+                  "type": "String",
+                  "physicalType": "String"
+                },
+                "sink": {
+                  "name": "system_ts",
+                  "physicalType": "varchar",
+                  "length": "100"
+                }
+              },
+              {
+                "source": {
+                  "name": "sf_src_file_name",
+                  "type": "String"
+                },
+                "sink": {
+                  "name": "sf_src_file_name",
+                  "physicalType": "varchar",
+                  "length": "8000"
+                }
+              }
+            ],
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          }
+        }
+      },
+      {
+        "name": "etl-usp_batch_start",
+        "type": "Script",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "connectionSettings": {
+          "name": "CEFA_Warehouse",
+          "properties": {
+            "annotations": [],
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "txevxqqrsppuve3evkv42zse3a-5ole3t76tenebfblsb4pmvhxyi.datawarehouse.fabric.microsoft.com",
+              "artifactId": "fc4ffbd6-e649-4fb6-bcdd-b67682b89efb",
+              "workspaceId": "cf4d96eb-99fe-401a-942b-9078f654f7c2"
+            },
+            "externalReferences": {
+              "connection": "44da0cc1-5c4a-464b-abd7-8e6463501a8b"
+            }
+          }
+        },
+        "typeProperties": {
+          "scripts": [
+            {
+              "parameters": [
+                {
+                  "name": "p_run_id",
+                  "type": "String",
+                  "value": {
+                    "value": "@pipeline().RunId",
+                    "type": "Expression"
+                  },
+                  "direction": "Input"
+                }
+              ],
+              "type": "Query",
+              "text": {
+                "value": "DECLARE @batch_id_out BIGINT = -1, @user varchar(50) = SYSTEM_USER;\nEXEC etl.usp_batch_start \n    @process_name    = 'test 02 DF'\n    ,@stage_name     = 'LND'\n    ,@sf_user_id     = @user\n    ,@pipeline_run_id = '@{pipeline().RunId}' --?\n    --'@{pipeline().RunId}'\n    ,@new_batch_id   = @batch_id_out OUTPUT;\n--",
+                "type": "Expression"
+              }
+            }
+          ],
+          "scriptBlockExecutionTimeout": "02:00:00"
+        }
+      },
+      {
+        "name": "Set var_batch_id",
+        "type": "SetVariable",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": [
+          {
+            "activity": "etl-usp_batch_start",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "variableName": "var_batch_id",
+          "value": {
+            "value": "@string(activity('etl-usp_batch_start').output.resultSets[0].rows[0].new_batch_id)",
+            "type": "Expression"
+          }
+        }
+      },
+      {
+        "name": "etl-usp_batch_end",
+        "type": "Script",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": [
+          {
+            "activity": "Upd_sf_batch_id",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "connectionSettings": {
+          "name": "CEFA_Warehouse",
+          "properties": {
+            "annotations": [],
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "txevxqqrsppuve3evkv42zse3a-5ole3t76tenebfblsb4pmvhxyi.datawarehouse.fabric.microsoft.com",
+              "artifactId": "fc4ffbd6-e649-4fb6-bcdd-b67682b89efb",
+              "workspaceId": "cf4d96eb-99fe-401a-942b-9078f654f7c2"
+            },
+            "externalReferences": {
+              "connection": "44da0cc1-5c4a-464b-abd7-8e6463501a8b"
+            }
+          }
+        },
+        "typeProperties": {
+          "scripts": [
+            {
+              "parameters": [
+                {
+                  "name": "p_run_id",
+                  "type": "String",
+                  "value": {
+                    "value": "@pipeline().RunId",
+                    "type": "Expression"
+                  },
+                  "direction": "Input"
+                }
+              ],
+              "type": "Query",
+              "text": {
+                "value": "EXEC etl.usp_batch_end \n    @sf_batch_id = @{variables('var_batch_id')}, \n    @is_success  = 1;",
+                "type": "Expression"
+              }
+            }
+          ],
+          "scriptBlockExecutionTimeout": "02:00:00"
+        }
+      },
+      {
+        "name": "Upd_sf_batch_id",
+        "description": "В появившемся меню выбери New annotation (или Add note).",
+        "type": "Script",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": [
+          {
+            "activity": "Copy dock_spec",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "connectionSettings": {
+          "name": "CEFA_Warehouse",
+          "properties": {
+            "annotations": [],
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "txevxqqrsppuve3evkv42zse3a-5ole3t76tenebfblsb4pmvhxyi.datawarehouse.fabric.microsoft.com",
+              "artifactId": "fc4ffbd6-e649-4fb6-bcdd-b67682b89efb",
+              "workspaceId": "cf4d96eb-99fe-401a-942b-9078f654f7c2"
+            },
+            "externalReferences": {
+              "connection": "44da0cc1-5c4a-464b-abd7-8e6463501a8b"
+            }
+          }
+        },
+        "typeProperties": {
+          "scripts": [
+            {
+              "parameters": [
+                {
+                  "name": "p_run_id",
+                  "type": "String",
+                  "value": {
+                    "value": "@pipeline().RunId",
+                    "type": "Expression"
+                  },
+                  "direction": "Input"
+                }
+              ],
+              "type": "Query",
+              "text": {
+                "value": "UPDATE lnd.mdfr_docket \nSET sf_batch_id = @{variables('var_batch_id')}",
+                "type": "Expression"
+              }
+            }
+          ],
+          "scriptBlockExecutionTimeout": "02:00:00"
+        }
+      }
+    ],
+    "variables": {
+      "var_batch_id": {
+        "type": "String"
+      }
+    }
+  }
+}

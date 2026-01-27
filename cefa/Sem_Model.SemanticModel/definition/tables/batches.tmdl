@@ -1,0 +1,136 @@
+table batches
+	lineageTag: e9a2832c-ad1a-4e2e-b2c2-af9b97e4a439
+	sourceLineageTag: [etl].[batches]
+
+	column sf_batch_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 41fa599e-4e8d-49f9-9551-22fafd2b8373
+		sourceLineageTag: sf_batch_id
+		summarizeBy: sum
+		sourceColumn: sf_batch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column process_name
+		dataType: string
+		lineageTag: 0d0659c6-bd3a-40d3-9f48-a4996864eb55
+		sourceLineageTag: process_name
+		summarizeBy: none
+		sourceColumn: process_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column stage_name
+		dataType: string
+		lineageTag: 765bf537-5ebd-4dea-92db-c73810af0adb
+		sourceLineageTag: stage_name
+		summarizeBy: none
+		sourceColumn: stage_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column batch_status
+		dataType: int64
+		formatString: 0
+		lineageTag: 822e232d-2de9-4946-9a22-278f44c4a625
+		sourceLineageTag: batch_status
+		summarizeBy: sum
+		sourceColumn: batch_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_success
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9f220348-2264-4d55-bf27-b382f4b6d5b7
+		sourceLineageTag: is_success
+		summarizeBy: none
+		sourceColumn: is_success
+
+		annotation SummarizationSetBy = Automatic
+
+	column dtm_start
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a02456d0-ac86-4572-a8f2-0116c04f913d
+		sourceLineageTag: dtm_start
+		summarizeBy: none
+		sourceColumn: dtm_start
+
+		annotation SummarizationSetBy = Automatic
+
+	column dtm_end
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 628820f0-b68e-400c-8e5c-e821e67100e4
+		sourceLineageTag: dtm_end
+		summarizeBy: none
+		sourceColumn: dtm_end
+
+		annotation SummarizationSetBy = Automatic
+
+	column sf_user_id
+		dataType: string
+		lineageTag: 83023dbc-b1dc-4324-8cb9-9025d7ec3b92
+		sourceLineageTag: sf_user_id
+		summarizeBy: none
+		sourceColumn: sf_user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column pipeline_run_id
+		dataType: string
+		lineageTag: 16a517cf-2a74-4793-a94a-f4405f7e6e30
+		sourceLineageTag: pipeline_run_id
+		summarizeBy: none
+		sourceColumn: pipeline_run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column src_file_name
+		dataType: string
+		lineageTag: fe0fd297-1244-4686-9fbb-b332d9b009ef
+		sourceLineageTag: src_file_name
+		summarizeBy: none
+		sourceColumn: src_file_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column cnt_ins_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: a3885358-f188-4163-8972-9b8b2b0f372c
+		sourceLineageTag: cnt_ins_rows
+		summarizeBy: sum
+		sourceColumn: cnt_ins_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column cnt_upd_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: 27d09d9c-6e28-4fff-aa13-0a862d88f025
+		sourceLineageTag: cnt_upd_rows
+		summarizeBy: sum
+		sourceColumn: cnt_upd_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column cnt_del_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: c9b583e1-46b2-437d-8764-0107d9fd8bab
+		sourceLineageTag: cnt_del_rows
+		summarizeBy: sum
+		sourceColumn: cnt_del_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	partition batches = entity
+		mode: directLake
+		source
+			entityName: batches
+			schemaName: etl
+			expressionSource: 'DirectLake - CEFA_Lakehouse'
+

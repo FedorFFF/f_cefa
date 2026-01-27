@@ -1,0 +1,70 @@
+table lock
+	lineageTag: 81bb6a2a-71fe-4df6-913b-103e5f2bc132
+	sourceLineageTag: [etl].[lock]
+
+	column lock_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 24d12233-5fb1-44d1-a0e9-4d1d75fbb841
+		sourceLineageTag: lock_id
+		summarizeBy: sum
+		sourceColumn: lock_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column dtm_lock
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d8817c93-1837-4e51-921f-98323d04ed32
+		sourceLineageTag: dtm_lock
+		summarizeBy: none
+		sourceColumn: dtm_lock
+
+		annotation SummarizationSetBy = Automatic
+
+	column process_name
+		dataType: string
+		lineageTag: ee15aacd-b9e3-4778-b970-cbf02eea19bd
+		sourceLineageTag: process_name
+		summarizeBy: none
+		sourceColumn: process_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_session
+		dataType: int64
+		formatString: 0
+		lineageTag: c3b06a7a-a78f-4f34-8a07-a8248f7807ab
+		sourceLineageTag: num_session
+		summarizeBy: sum
+		sourceColumn: num_session
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_batch_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 31df138c-582f-4b4f-b91a-def102aa625b
+		sourceLineageTag: last_batch_id
+		summarizeBy: sum
+		sourceColumn: last_batch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column temp_column
+		dataType: int64
+		formatString: 0
+		lineageTag: 159895a6-533f-4787-9508-917c749d9922
+		sourceLineageTag: temp_column
+		summarizeBy: sum
+		sourceColumn: temp_column
+
+		annotation SummarizationSetBy = Automatic
+
+	partition lock = entity
+		mode: directLake
+		source
+			entityName: lock
+			schemaName: etl
+			expressionSource: 'DirectLake - CEFA_Lakehouse'
+

@@ -1,0 +1,20 @@
+table test_from_spark
+	lineageTag: 41d355f6-0baa-4d83-9eb9-b8efeac9afa5
+	sourceLineageTag: [dbo].[test_from_spark]
+
+	column test_message
+		dataType: string
+		lineageTag: ae54641a-4ba6-48d7-85e8-f33b846bfdfd
+		sourceLineageTag: test_message
+		summarizeBy: none
+		sourceColumn: test_message
+
+		annotation SummarizationSetBy = Automatic
+
+	partition test_from_spark = entity
+		mode: directLake
+		source
+			entityName: test_from_spark
+			schemaName: dbo
+			expressionSource: 'DirectLake - CEFA_Lakehouse'
+
