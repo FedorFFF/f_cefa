@@ -1,0 +1,176 @@
+table 'Calendar Lookup'
+	excludeFromModelRefresh
+	lineageTag: 6faf8a9d-a998-43ca-a262-7588082846ac
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 7fb1a577-3225-4ec5-977c-9ada8918c810
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Day Name'
+		dataType: string
+		lineageTag: a1ed1124-f64b-466d-825b-0104bd7d24dd
+		summarizeBy: none
+		sourceColumn: Day Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of Week'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 6e214edb-4c3a-4ee7-8dda-b076a8931957
+		summarizeBy: none
+		sourceColumn: Start of Week
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Start of Month'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: bbfd8537-57f7-4927-ac85-c0bd7062a3cb
+		summarizeBy: none
+		sourceColumn: Start of Month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 5b114fb0-c2eb-4e5a-9838-aa3e3aa3d785
+		summarizeBy: none
+		sourceColumn: Month Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 31d71aae-0043-4c3c-b8a6-722cc2a69989
+		summarizeBy: sum
+		sourceColumn: Month Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of Year'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: e79918f0-c6f7-4bc5-9af6-ae4342bf19c4
+		summarizeBy: none
+		sourceColumn: Start of Year
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 753d38be-ed01-47fd-bc10-9bd905fe9b19
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Short' =
+			
+			UPPER(
+			    LEFT(
+			        'Calendar Lookup'[Month Name],
+			        3
+			    )
+			)
+		lineageTag: 14c224d9-2aab-4bfe-9e3d-2dc3998fd255
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Week' =
+			
+			WEEKDAY(
+			    'Calendar Lookup'[Date],
+			    2
+			)
+		formatString: 0
+		lineageTag: 0fc19524-d9cc-41d0-8d17-bfd80430a6de
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekend =
+			
+			IF(
+			    'Calendar Lookup'[Day of Week] IN {6, 7},
+			    "Weekend",
+			    "Weekday"
+			)
+		lineageTag: 87a599fe-cb5a-43fd-b366-3987c4a8e809
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of Quarter' = STARTOFQUARTER('Calendar Lookup'[Date])
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: fe247a70-c733-40bb-8331-f8d0e85b0e43
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 74d0b515-0c9a-451d-b9da-8ec7a715d8ed
+
+		level 'Start of Year'
+			lineageTag: 359074cb-e998-4159-bc2c-026bc1117b59
+			column: 'Start of Year'
+
+		level 'Start of Month'
+			lineageTag: 61e811a3-0332-48e0-ae70-6ef87a4eadc6
+			column: 'Start of Month'
+
+		level 'Start of Week'
+			lineageTag: 4f5e3984-96e0-4f85-a072-60d4c7c83a93
+			column: 'Start of Week'
+
+		level Date
+			lineageTag: 6625d48e-f60f-430f-91ea-bf0574cca4cf
+			column: Date
+
+	partition 'Calendar Lookup-ef81b8c1-d1fb-40ea-a36d-6643eec381e1' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\rich\workspace\data analysis portfolio\adventure-works\data\AdventureWorks Calendar Lookup.csv"),[Delimiter=",", Columns=1, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Date", type date}}),
+				    #"Inserted Day Name" = Table.AddColumn(#"Changed Type", "Day Name", each Date.DayOfWeekName([Date]), type text),
+				    #"Inserted Start of Week" = Table.AddColumn(#"Inserted Day Name", "Start of Week", each Date.StartOfWeek([Date], Day.Monday)),
+				    #"Inserted Start of Month" = Table.AddColumn(#"Inserted Start of Week", "Start of Month", each Date.StartOfMonth([Date]), type date),
+				    #"Inserted Month Name" = Table.AddColumn(#"Inserted Start of Month", "Month Name", each Date.MonthName([Date]), type text),
+				    #"Inserted Month" = Table.AddColumn(#"Inserted Month Name", "Month", each Date.Month([Date]), Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(#"Inserted Month",{{"Month", "Month Number"}}),
+				    #"Inserted Year" = Table.AddColumn(#"Renamed Columns", "Year", each Date.Year([Date]), Int64.Type),
+				    #"Inserted Start of Year" = Table.AddColumn(#"Inserted Year", "Start of Year", each Date.StartOfYear([Date]), type date),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Inserted Start of Year",{"Date", "Day Name", "Start of Week", "Start of Month", "Month Name", "Month Number", "Start of Year", "Year"})
+				in
+				    #"Reordered Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

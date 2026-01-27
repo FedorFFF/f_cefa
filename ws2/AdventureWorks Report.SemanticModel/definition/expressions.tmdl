@@ -1,0 +1,58 @@
+expression 'Largest Asset Management Firms' =
+		let
+		    Source = Web.BrowserContents("https://en.wikipedia.org/wiki/List_of_asset_management_firms"),
+		    #"Extracted Table From Html" = Html.Table(Source, {{"Column1", "TABLE.sortable.wikitable > * > TR > :nth-child(1)"}, {"Column2", "TABLE.sortable.wikitable > * > TR > :nth-child(2)"}, {"Column3", "TABLE.sortable.wikitable > * > TR > :nth-child(3)"}, {"Column4", "TABLE.sortable.wikitable > * > TR > :nth-child(4)"}}, [RowSelector="TABLE.sortable.wikitable > * > TR"]),
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Extracted Table From Html", [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Rank", Int64.Type}, {"Firm/company", type text}, {"Country", type text}, {"AUM (billion USD)", Int64.Type}})
+		in
+		    #"Changed Type"
+	lineageTag: 63b1c58a-84ac-4fd3-b68f-5881549afe5f
+	queryGroup: 'Demo Queries'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Sample File' =
+		let
+		    Source = Folder.Files("C:\Users\rich\workspace\data analysis portfolio\adventure-works\data\sales"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 7b35e581-3c69-43bd-8bc6-deea0cbaa161
+	queryGroup: 'Transform File from sales\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter1 = #"Sample File" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 94df27f2-952c-426f-ab44-f879879bc4da
+	queryGroup: 'Transform File from sales\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File' =
+		let
+		    Source = Csv.Document(Parameter1,[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: bb923f9e-c829-4e23-9d4a-510461406542
+	queryGroup: 'Transform File from sales'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File' =
+		let
+		    Source = (Parameter1 as binary) => let
+		    Source = Csv.Document(Parameter1,[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Source
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transform Sample File""}" ]
+	lineageTag: 8379ccad-0c12-4ecf-868c-e7b28abc6f38
+	queryGroup: 'Transform File from sales\Helper Queries'
+
+	annotation PBI_ResultType = Function
+

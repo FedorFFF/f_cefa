@@ -1,0 +1,444 @@
+table Fact
+	isHidden
+	lineageTag: 5a7be08a-b0b9-49fa-b63b-8adb6464d555
+
+	measure 'Total Revenue' = SUM([Revenue])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: a5ddb90e-df2b-49b8-b273-7d3fba34f3cc
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Sum of Material Costs' = SUM([Material Costs])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 7d47b734-1512-414d-a293-18655dbdf581
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Sum of Labor Costs Variable' = SUM([Labor Costs Variable])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 375383ef-5a99-4121-9fd1-7d24c57afd21
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Sum of Taxes' = SUM([Taxes])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 0763b82e-16c0-4225-ad13-284c2f50a67e
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Sum of Rev for Exp Travel' = SUM([Rev for Exp Travel])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 977b3d6f-b4ef-4a57-bcb2-d6ee533831ee
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Sum of Travel Expenses' = SUM([Travel Expenses])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 04594e01-b532-4a4e-aa8a-8897c94d79d0
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Sum of Cost Third Party' = SUM([Cost Third Party])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 8fd7207a-5e0e-40eb-ac42-32f37de2f152
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Sum of Subscription Revenue' = SUM([Subscription Revenue])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: df17b798-ed24-49a9-90c4-24e97ac5e3a2
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Margin' = [Total Revenue]-[Total COGS]
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: fd2a5a6b-3240-4713-b85e-e6cb518055bd
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure GM% = DIVIDE([Gross Margin],[Total Revenue])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 80763f6f-2bc2-4cf5-a5bb-3242b6b8ee2b
+
+	measure 'YTD Revenue' = TOTALYTD(SUM([Revenue]),'Date'[Date])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: c109e350-9ba6-43d4-b04b-d0d02061448e
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total COGS' = [Sum of Material Costs]+[Sum of Labor Costs Variable]+[Sum of Taxes]+[Sum of Rev for Exp Travel]+[Sum of Travel Expenses]+[Sum of Cost Third Party]
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 6776a348-b5c0-4e8b-9d35-6375320b0177
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'YTD COGS' = TOTALYTD([Total COGS],'Date'[Date])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 055f50d0-ed73-4ae3-a629-326cdc4d4ac7
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'YTD Gross Margin' = TOTALYTD([Gross Margin],'Date'[Date])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 47245d2a-b76b-4442-8df7-7cbd110a9a9b
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Revenue SPLY' = CALCULATE([Total Revenue],SAMEPERIODLASTYEAR('Date'[Date]))
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 37a1d1b1-83d6-443e-b6a9-3db8e3b9820a
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Margin SPLY' = CALCULATE([Gross Margin],SAMEPERIODLASTYEAR('Date'[Date]))
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: eaf1702c-eb54-461c-af1d-071fee7c3be6
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'GM% SPLY' = [Gross Margin SPLY]/[Revenue SPLY]
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 60b38390-7017-4e40-8941-84fb20ac52c1
+
+	measure 'YTD GM%' = [YTD Gross Margin]/[YTD Revenue]
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c69b3eca-c161-4977-a56a-8978e7ba2bac
+
+	measure 'YTD Revenue SPLY' = CALCULATE([YTD Revenue],SAMEPERIODLASTYEAR(DATESYTD('Date'[Date])))
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: f4920d3e-3bcf-4839-93eb-7549fd76b4f5
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'COGS SPLY' = CALCULATE([Total COGS],SAMEPERIODLASTYEAR('Date'[Date]))
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 74099f15-51f7-48e5-a3f0-cf3ad9106d92
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'YTD COGS SPLY' = CALCULATE([YTD COGS],SAMEPERIODLASTYEAR(DATESYTD('Date'[Date])))
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: fc6d932e-2868-472e-8233-a5a3ddb58524
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'YTD GM% SPLY' = [YTD GM SPLY]/[YTD Revenue SPLY]
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a24f7d12-44fe-4c19-9f55-ad01ce067a1c
+
+	measure 'YTD GM SPLY' = CALCULATE([YTD Gross Margin],SAMEPERIODLASTYEAR(DATESYTD('Date'[Date])))
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 39c2268e-401f-41e5-9bb7-aaeb67b878a6
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'YoY Rev Var' = [Total Revenue]-[Revenue SPLY]
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 986ee5b2-5a1f-46f1-841a-cdd944ee846c
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'YoY GM Var' = [Gross Margin]-[Gross Margin SPLY]
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: fa058675-d70c-4ae6-9f57-58414f23fbed
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'YoY Rev Growth' = IF([Revenue SPLY],[YoY Rev Var]/[Revenue SPLY],BLANK())
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 49d2e461-65a2-4446-bb5f-a3a72ba506d6
+
+	measure 'YoY GM Growth' = IF([Gross Margin SPLY],[YoY GM Var]/[Gross Margin SPLY],BLANK())
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 7755698c-4230-4acb-a949-0f7fa73fb357
+
+	measure 'YoY YTD Rev Var' = [YTD Revenue]-[YTD Revenue SPLY]
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 27a7df80-f7da-45bd-a5df-dd10ce7cf5ef
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'YoY COGS Var' = [Total COGS]-[COGS SPLY]
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: f19635cc-a5c5-462e-823b-623ee9d59437
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'YoY YTD COGS Var' = [YTD COGS]-[YTD COGS SPLY]
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: f8366b4c-041a-4e41-a17c-c51645ff9d7e
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'YoY YTD GM% Var' = [YTD GM%]-[YTD GM% SPLY]
+		formatString: #,0
+		lineageTag: 17ba5690-3b5d-4629-ab87-a16854260c50
+
+	measure 'YoY YTD GM Var' = [YTD Gross Margin]-[YTD GM SPLY]
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 865ddcb0-bbb7-4d5b-85e7-2567b0706925
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'YoY GM %Var' = [GM%]-[GM% SPLY]
+		lineageTag: ece743aa-bc52-4d1e-9f23-1c6bf3d5edb1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YoY YTD Rev Growth' = IF([YTD Revenue SPLY],[YoY YTD Rev Var]/[YTD Revenue SPLY],BLANK())
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a8b0cd70-3eb9-440b-8f33-5b53acd40eb5
+
+	measure 'YoY COGS Growth' = IF([COGS SPLY],[YoY COGS Var]/[COGS SPLY],BLANK())
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 7aa09ce0-2b8d-4976-8839-0f12281eca4b
+
+	measure 'YoY YTD COGS Growth' = IF([YTD COGS SPLY],[YoY YTD COGS Var]/[YTD COGS SPLY],BLANK())
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 65e24fbb-7f70-40b1-a1d6-0ddac4eddf73
+
+	measure 'YoY YTD GM Growth' = IF([YTD GM SPLY],[YoY YTD GM Var]/[YTD GM SPLY],BLANK())
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 2b563a10-ca6c-4692-acc6-99d05813c9b6
+
+	measure '# of Customers' = DISTINCTCOUNT([Customer Key])
+		lineageTag: 6e836b8a-bf06-44b9-a411-01c43e029dcf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '# of Products' = DISTINCTCOUNT([Product Key])
+		lineageTag: 079c48e2-bc6a-4a02-94cb-9ac3e46537af
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'Revenue Budget' = CALCULATE([Total Revenue], FILTER(Scenario, Scenario[Scenario]="Budget"))
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: f332523a-02f0-474d-9bab-81ba5e5728ca
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Revenue Var to Budget' = [RevenueTY]-[Revenue Budget]
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: f5981453-6090-4ab9-b742-3aed3af51054
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Revenue Var % to Budget' = DIVIDE([Revenue Var to Budget], [RevenueTY])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 42abfea8-f9e4-49de-9cf1-a784c137e68b
+
+	measure RevenueTY = CALCULATE([Total Revenue], FILTER(Scenario, Scenario[Scenario]="Actual"))
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: bf46779c-6b6b-4d6f-90e3-0bf7fbc08c36
+
+		kpi
+			targetExpression = 'Fact'[Revenue Budget]
+			targetFormatString: \$#,0;(\$#,0);\$#,0
+			statusGraphic: Traffic Light - Single
+			statusExpression = ```
+				var x='Fact'[RevenueTY]/'Fact'[_RevenueTY Goal] return
+				if(ISBLANK(x),BLANK(),
+				        If(x<0.95,-1,
+					    If(x<1,0,1)
+				    )
+				)
+				
+				```
+
+			annotation GoalType = Measure
+
+			annotation KpiStatusType = Linear
+
+			annotation KpiThresholdType = Percentage
+
+			annotation KpiThresholdOrdering = Ascending
+
+			annotation KpiThresholdCount = 2
+
+			annotation KpiThreshold_0 = 95
+
+			annotation KpiThreshold_1 = 100
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Sum of Revenue' = SUM('Fact'[Revenue])
+		lineageTag: c94ebfdd-2724-47e4-b2c7-f1577260ba7e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Customer Key'
+		dataType: int64
+		isHidden
+		lineageTag: 98b7970d-6063-4e0a-8f17-3c0c8ebe2d11
+		summarizeBy: none
+		sourceColumn: Customer Key
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Product Key'
+		dataType: string
+		isHidden
+		lineageTag: 8ba93040-e49a-4ae7-a922-8d1a6b6b250c
+		summarizeBy: none
+		sourceColumn: Product Key
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'BU Key'
+		dataType: double
+		isHidden
+		lineageTag: 118350bb-e7ef-4ffd-b1f0-a43a06f533e6
+		summarizeBy: none
+		sourceColumn: BU Key
+
+		annotation DataTypeAtRefresh = Double#####not a type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Scenario Key'
+		dataType: int64
+		isHidden
+		lineageTag: aa48bcf4-b246-4e11-86d2-3647087d84c9
+		summarizeBy: none
+		sourceColumn: Scenario Key
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Revenue
+		dataType: double
+		isHidden
+		lineageTag: 10e4c359-2cc5-4e5c-8e7c-400297dff78d
+		summarizeBy: sum
+		sourceColumn: Revenue
+
+		annotation DataTypeAtRefresh = Double#####not a type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Material Costs'
+		dataType: double
+		isHidden
+		lineageTag: 474b04b3-ea55-4cfb-9336-225ddbca86a1
+		summarizeBy: sum
+		sourceColumn: Material Costs
+
+		annotation DataTypeAtRefresh = Double#####not a type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Labor Costs Variable'
+		dataType: double
+		isHidden
+		lineageTag: 68a9d849-f680-4bc3-b541-b57981c73a52
+		summarizeBy: sum
+		sourceColumn: Labor Costs Variable
+
+		annotation DataTypeAtRefresh = Double#####not a type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Taxes
+		dataType: double
+		isHidden
+		lineageTag: 01bdd1f0-4570-4c50-96f7-96e64523ae96
+		summarizeBy: sum
+		sourceColumn: Taxes
+
+		annotation DataTypeAtRefresh = Double#####not a type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Rev for Exp Travel'
+		dataType: double
+		isHidden
+		lineageTag: 12aea46f-3a57-4ae8-875b-127d258f7995
+		summarizeBy: sum
+		sourceColumn: Rev for Exp Travel
+
+		annotation DataTypeAtRefresh = Double#####not a type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Travel Expenses'
+		dataType: double
+		isHidden
+		lineageTag: a9c0610f-c6bf-4c0c-a847-34bb2230f0b1
+		summarizeBy: sum
+		sourceColumn: Travel Expenses
+
+		annotation DataTypeAtRefresh = Double#####not a type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Third Party'
+		dataType: double
+		isHidden
+		lineageTag: d0e762f5-d6f6-4756-835f-f4c86382fee3
+		summarizeBy: sum
+		sourceColumn: Cost Third Party
+
+		annotation DataTypeAtRefresh = Double#####not a type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Subscription Revenue'
+		dataType: double
+		isHidden
+		lineageTag: 3756192c-ce1d-4659-a042-2493a20d5ebe
+		summarizeBy: sum
+		sourceColumn: Subscription Revenue
+
+		annotation DataTypeAtRefresh = Double#####not a type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column YearPeriod
+		dataType: string
+		isHidden
+		lineageTag: b5ce43f7-15ca-429d-8e83-8ad337927570
+		summarizeBy: none
+		sourceColumn: YearPeriod
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact = m
+		source =
+				let
+				    Source = Sql.Database(".", "IP", [Query="SELECT #(lf)       concat([GJAHR] , substring([PERDE], 2, 2) ) + 400 YearPeriod#(lf)      ,[KNDNR] [Customer Key]#(lf)      --,[ARTNR] [Product]#(lf)      --,[FKART] [Billing Type]#(lf)      --,[FRWAE] [Currency Key]#(lf)      --,[VTWEG] [Distribution Channel]#(lf)   ,[VTWEG] [Product Key]#(lf)      --,[PRCTR] [Profit Center]#(lf)   ,pc.[Profit Center Key] [BU Key]#(lf)   ,1 [Scenario Key]#(lf)      --,[KMMAKL] [Material Group]#(lf)      ,[ERLOS]*1.20 [Revenue]#(lf)      ,[VVMAT] [Material Costs]#(lf)      ,[VVLCV] [Labor Costs Variable]#(lf)      ,[VVN30] [Taxes]#(lf)      ,[VV910] [Rev for Exp Travel]#(lf)      ,[VV950] [Travel Expenses]#(lf)      ,[VV970] [Cost Third Party]#(lf)      ,[VVYSV] [Subscription Revenue]#(lf)  FROM OSQ.[osq].[CE11010] f, mds.mdm.profitcenter pc#(lf)where  [MANDT]  = 210 and concat([GJAHR] , substring([PERDE], 2, 2) ) < 201012 and f.PRCTR = pc.PCName and [FRWAE] = 'USD'#(lf)union all #(lf)SELECT #(lf)       concat([GJAHR] , substring([PERDE], 2, 2) ) + 400 PeriodYear#(lf)      ,[KNDNR] [Customer]#(lf)      --,[ARTNR] [Product]#(lf)      --,[FKART] [Billing Type]#(lf)      --,[FRWAE] [Currency Key]#(lf)      --,[VTWEG] [Distribution Channel]#(lf)   ,[VTWEG] [Product Key]#(lf)      --,[PRCTR] [Profit Center]#(lf)   ,pc.[Profit Center Key] [BU Key]#(lf)   ,2 [Scenario Key]#(lf)      --,[KMMAKL] [Material Group]#(lf)      ,[ERLOS]*1.4 [Revenue]#(lf)      ,[VVMAT] [Material Costs]#(lf)      ,[VVLCV] [Labor Costs Variable]#(lf)      ,[VVN30] [Taxes]#(lf)      ,[VV910] [Rev for Exp Travel]#(lf)      ,[VV950] [Travel Expenses]#(lf)      ,[VV970] [Cost Third Party]#(lf)      ,[VVYSV] [Subscription Revenue]#(lf)  FROM OSQ.[osq].[CE11010] f tablesample (85 percent),  mds.mdm.profitcenter pc#(lf)where  [MANDT]  = 300 and concat([GJAHR] , substring([PERDE], 2, 2) ) < 201012 and f.PRCTR = pc.PCName and [FRWAE] = 'USD'"]),
+				    #"Renamed Columns" = Table.RenameColumns(Source, {{"Customer Key", "Customer Key"}, {"Product Key", "Product Key"}, {"BU Key", "BU Key"}, {"Scenario Key", "Scenario Key"}, {"Revenue", "Revenue"}, {"Material Costs", "Material Costs"}, {"Labor Costs Variable", "Labor Costs Variable"}, {"Taxes", "Taxes"}, {"Rev for Exp Travel", "Rev for Exp Travel"}, {"Travel Expenses", "Travel Expenses"}, {"Cost Third Party", "Cost Third Party"}, {"Subscription Revenue", "Subscription Revenue"}, {"YearPeriod", "YearPeriod"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns", {{"Customer Key", Int64.Type}, {"Product Key", type text}, {"BU Key", type number}, {"Scenario Key", Int64.Type}, {"Revenue", type number}, {"Material Costs", type number}, {"Labor Costs Variable", type number}, {"Taxes", type number}, {"Rev for Exp Travel", type number}, {"Travel Expenses", type number}, {"Cost Third Party", type number}, {"Subscription Revenue", type number}, {"YearPeriod", type text}})
+				in
+				    #"Changed Type"
+

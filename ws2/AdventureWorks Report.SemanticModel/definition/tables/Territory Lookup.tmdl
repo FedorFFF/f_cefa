@@ -1,0 +1,69 @@
+table 'Territory Lookup'
+	excludeFromModelRefresh
+	lineageTag: 1541ae37-b6b9-4e81-8e11-147e5072a90f
+
+	column SalesTerritoryKey
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 51066c5f-792b-49bb-a89f-c6730ab0ee33
+		summarizeBy: none
+		sourceColumn: SalesTerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 7f4bbc74-2c0e-48c4-bdd1-db428b6547c2
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 9dbec917-5321-47a0-93d4-203562f9b636
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Continent
+		dataType: string
+		lineageTag: e7a7e581-9919-4de9-b5a6-eba9dded12cd
+		dataCategory: Continent
+		summarizeBy: none
+		sourceColumn: Continent
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Territory Hierarchy'
+		lineageTag: 1fc3f238-eed9-418c-b411-470443a140ce
+
+		level Continent
+			lineageTag: d43e11b8-ac9f-49ab-a29a-e23676cd19b6
+			column: Continent
+
+		level Country
+			lineageTag: 2701204c-3126-487a-91c0-2a5353a47c62
+			column: Country
+
+		level Region
+			lineageTag: 99b6ce47-b905-4057-8f48-1a8d16f180f8
+			column: Region
+
+	partition 'Territory Lookup-ffa77c21-9355-4d76-b15f-99ed6c4602e5' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\rich\workspace\data analysis portfolio\adventure-works\data\AdventureWorks Territory Lookup.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"SalesTerritoryKey", Int64.Type}, {"Region", type text}, {"Country", type text}, {"Continent", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

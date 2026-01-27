@@ -1,0 +1,24 @@
+table ProductMetadata
+	lineageTag: 11e204f4-185a-47e2-a8fd-d699fe74b3d9
+	sourceLineageTag: [SupplyChain].[ProductMetadata]
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 76c1263d-f566-41b3-a376-2de859d8aba7
+		sourceLineageTag: ProductID
+		summarizeBy: count
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ProductMetadata = entity
+		mode: directLake
+		source
+			entityName: ProductMetadata
+			schemaName: SupplyChain
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

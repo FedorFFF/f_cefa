@@ -1,0 +1,57 @@
+table vSalesByDate
+	lineageTag: 8b3362c5-76c8-43a2-8807-720178575fc6
+	sourceLineageTag: [SupplyChain].[vSalesByDate]
+
+	column SalesYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 664b75ca-8555-4620-bdcb-1111b998544f
+		sourceLineageTag: SalesYear
+		summarizeBy: sum
+		sourceColumn: SalesYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesMonth
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 21fcf40d-8bf1-464e-a598-012ea8965e4c
+		sourceLineageTag: SalesMonth
+		summarizeBy: sum
+		sourceColumn: SalesMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 40880d52-6976-4190-a81d-936b50f492d9
+		sourceLineageTag: ProductID
+		summarizeBy: count
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalQuantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: ed370206-fe3a-45f7-8aaa-f1dc945e47a9
+		sourceLineageTag: TotalQuantity
+		summarizeBy: sum
+		sourceColumn: TotalQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vSalesByDate = entity
+		mode: directLake
+		source
+			entityName: vSalesByDate
+			schemaName: SupplyChain
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

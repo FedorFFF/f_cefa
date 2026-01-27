@@ -1,0 +1,71 @@
+table BU
+	lineageTag: 17e6c459-9e3b-44a3-8088-387e3637fc5f
+
+	column 'BU Key'
+		dataType: double
+		isHidden
+		lineageTag: 9bc26206-246e-40e5-80c6-74ba8c91b722
+		summarizeBy: none
+		sourceColumn: BU Key
+
+		annotation DataTypeAtRefresh = Double#####not a type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BU
+		dataType: string
+		lineageTag: c4ba33c1-df3d-47a4-99f8-da7139450c3f
+		summarizeBy: none
+		sourceColumn: BU
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column Division
+		dataType: string
+		lineageTag: b55af72e-1537-413a-b372-70822b8495ae
+		summarizeBy: none
+		sourceColumn: Division
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column Executive_id
+		dataType: int64
+		isHidden
+		lineageTag: 531d702b-fd76-407f-b1fb-b0c4a6dd0493
+		summarizeBy: none
+		sourceColumn: Executive_id
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy BUHierarchy
+		lineageTag: 188707c9-a0e9-4fc1-80a2-54e4d4d76d63
+
+		level Division
+			lineageTag: 12832537-54db-4c9f-87d2-ce5350b1858d
+			column: Division
+
+		level BU
+			lineageTag: eb98ad36-92d4-46e7-86c3-d497fd6a60d5
+			column: BU
+
+	partition BU = m
+		source =
+				let
+				    Source = Sql.Database(".", "IP", [Query="SELECT #(lf)       #(lf)      [Profit Center Key] [BU Key],#(lf)   BU,#(lf)   Division, Executive_id#(lf)  FROM [MDS].[mdm].[profitcenter]"]),
+				    #"Renamed Columns" = Table.RenameColumns(Source, {{"BU Key", "BU Key"}, {"BU", "BU"}, {"Division", "Division"}, {"Executive_id", "Executive_id"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns", {{"BU Key", type number}, {"BU", type text}, {"Division", type text}, {"Executive_id", Int64.Type}})
+				in
+				    #"Changed Type"
+

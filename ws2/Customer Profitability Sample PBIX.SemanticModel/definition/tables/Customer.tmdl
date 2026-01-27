@@ -1,0 +1,124 @@
+table Customer
+	lineageTag: 4da4ddfc-4209-443c-89f7-1e88fcf7c225
+
+	column Customer
+		dataType: double
+		isHidden
+		lineageTag: 380f83c1-c44a-4a31-a48d-e33daa598ef2
+		summarizeBy: none
+		sourceColumn: Customer
+
+		annotation DataTypeAtRefresh = Double#####not a type
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Country/Region
+		dataType: string
+		lineageTag: c42e798c-92fe-4c7e-abdc-30a3462eef1b
+		summarizeBy: none
+		sourceColumn: Country/Region
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column Name
+		dataType: string
+		lineageTag: 3bae1e6a-fbe2-4eb2-8bbd-57676d4154c1
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column City
+		dataType: string
+		lineageTag: 970338af-b38d-48d0-9fd7-d19f039b29f6
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Postal Code'
+		dataType: double
+		lineageTag: 49557b0c-ae72-404c-855b-2ec437c56b02
+		dataCategory: PostalCode
+		summarizeBy: count
+		sourceColumn: Postal Code
+
+		annotation DataTypeAtRefresh = Double#####not a type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column State
+		dataType: string
+		lineageTag: 059074b4-754c-402f-84db-e50a4bbdba77
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Industry ID'
+		dataType: double
+		isHidden
+		lineageTag: f4f9e8a1-fae4-4944-b0ca-a2e1e8c8109a
+		summarizeBy: none
+		sourceColumn: Industry ID
+
+		annotation DataTypeAtRefresh = Double#####not a type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	hierarchy CustomerHierarchy
+		lineageTag: 6dd6af4e-1bce-4191-ac8d-e5dd1f0e35f3
+
+		level Country
+			lineageTag: eb226476-d8c0-4685-9201-a4b30dd593b5
+			column: Country/Region
+
+		level State
+			lineageTag: becdabde-f267-4749-be95-082f227020a7
+			column: State
+
+		level City
+			lineageTag: 87f90213-a941-4509-a47c-9011a4ae2e56
+			column: City
+
+		level 'Postal Code'
+			lineageTag: 454e4829-ff4d-40a6-bfa5-24984aa335cc
+			column: 'Postal Code'
+
+		level Customer
+			lineageTag: 4bf4ecfd-b5cf-45db-aecb-5bd5a5fde096
+			column: Customer
+
+	partition Customer = m
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\mad\Dropbox\Work\Obvience\IP\Customer and Product Profitability\Data\dimCustomer.xlsx"), null, true),
+				    Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet),
+				    #"Renamed Columns" = Table.RenameColumns(#"Promoted Headers", {{"Customer", "Customer"}, {"Country", "Country/Region"}, {"Name", "Name"}, {"City", "City"}, {"Postal Code", "Postal Code"}, {"State", "State"}, {"Industry ID", "Industry ID"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns", {{"Customer", type number}, {"Country/Region", type text}, {"Name", type text}, {"City", type text}, {"Postal Code", type number}, {"State", type text}, {"Industry ID", type number}})
+				 in
+				    #"Changed Type"
+

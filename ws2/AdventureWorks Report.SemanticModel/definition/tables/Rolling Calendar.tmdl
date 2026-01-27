@@ -1,0 +1,69 @@
+table 'Rolling Calendar'
+	excludeFromModelRefresh
+	lineageTag: 5cecf06a-47bf-4be4-8de5-bd2742e632cb
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1b62d728-5e08-4ba9-9306-5ae48a82f6e4
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f1bea26-40ac-4cb7-bfe4-2f12fcffe6f0
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of Quarter'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ae494284-2229-4097-b7a5-82b6b7c8c3af
+		summarizeBy: none
+		sourceColumn: Start of Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Start of Month'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 33bad7d2-f490-4dcd-bf21-28b39c6ab31d
+		summarizeBy: none
+		sourceColumn: Start of Month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Rolling Calendar-3a662c81-daa8-4a5f-b2d1-398ced902986' = m
+		mode: import
+		source =
+				let
+				    Source = #date(2023, 1, 1),
+				    Custom1 = List.Dates(
+				    Source,
+				    Number.From(DateTime.LocalNow()) - Number.From(Source),
+				    #duration(1, 0, 0, 0)
+				),
+				    #"Converted to Table" = Table.FromList(Custom1, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Converted to Table",{{"Column1", type date}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Column1", "Date"}}),
+				    #"Inserted Year" = Table.AddColumn(#"Renamed Columns", "Year", each Date.Year([Date]), Int64.Type),
+				    #"Inserted Start of Quarter" = Table.AddColumn(#"Inserted Year", "Start of Quarter", each Date.StartOfQuarter([Date]), type date),
+				    #"Inserted Start of Month" = Table.AddColumn(#"Inserted Start of Quarter", "Start of Month", each Date.StartOfMonth([Start of Quarter]), type date)
+				in
+				    #"Inserted Start of Month"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

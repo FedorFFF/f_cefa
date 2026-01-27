@@ -1,0 +1,45 @@
+table vProductsBySupplier
+	lineageTag: f3bf6f5f-a783-4aaa-8b51-3d8bcdd439fb
+	sourceLineageTag: [SupplyChain].[vProductsBySupplier]
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: fca58a62-daf5-40cb-bc8d-7570e2bb3ab2
+		sourceLineageTag: ProductID
+		summarizeBy: count
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompanyName
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: ca04548c-ba98-43f9-86d8-99c2702eb281
+		sourceLineageTag: CompanyName
+		summarizeBy: none
+		sourceColumn: CompanyName
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalOrderQty
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 1d0aaa47-a021-4c88-804f-45256be59c02
+		sourceLineageTag: TotalOrderQty
+		summarizeBy: sum
+		sourceColumn: TotalOrderQty
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vProductsBySupplier = entity
+		mode: directLake
+		source
+			entityName: vProductsBySupplier
+			schemaName: SupplyChain
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+
