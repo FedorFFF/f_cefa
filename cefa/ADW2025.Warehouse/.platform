@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Warehouse",
+    "displayName": "ADW2025"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "925b5693-8c40-8084-4244-7de43a018813"
+  }
+}

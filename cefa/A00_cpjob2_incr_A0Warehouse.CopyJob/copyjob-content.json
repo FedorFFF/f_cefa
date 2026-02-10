@@ -1,0 +1,411 @@
+{
+  "properties": {
+    "jobMode": "CDC",
+    "source": {
+      "type": "FabricSqlDatabaseTable",
+      "connectionSettings": {
+        "type": "FabricSqlDatabase",
+        "typeProperties": {
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "artifactId": "827faebb-8fec-ae38-4ac8-0de526606047"
+        },
+        "externalReferences": {
+          "connection": "22705c9e-d326-4e9c-96af-bb84e4b035ef"
+        }
+      }
+    },
+    "destination": {
+      "type": "DataWarehouseTable",
+      "connectionSettings": {
+        "type": "DataWarehouse",
+        "typeProperties": {
+          "workspaceId": "cf4d96eb-99fe-401a-942b-9078f654f7c2",
+          "artifactId": "1050b111-b91e-47db-854e-7983452293ac",
+          "endPoint": "txevxqqrsppuve3evkv42zse3a-5ole3t76tenebfblsb4pmvhxyi.datawarehouse.fabric.microsoft.com"
+        }
+      }
+    },
+    "policy": {
+      "timeout": "0.12:00:00"
+    }
+  },
+  "activities": [
+    {
+      "id": "00a57100-b279-4dc0-8534-cea575c69b53",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "db2"
+          },
+          "changeDataSettings": {
+            "readMethod": "SnapshotPlusIncremental",
+            "columns": [
+              {
+                "name": "d",
+                "type": "Date",
+                "physicalType": "date"
+              }
+            ]
+          }
+        },
+        "destination": {
+          "tableOption": "autoCreate",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "db2"
+          }
+        },
+        "enableStaging": true,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "2f276d68-7d91-43de-8bef-da27af6c29c5",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "dt1"
+          },
+          "changeDataSettings": {
+            "readMethod": "SnapshotPlusIncremental",
+            "columns": [
+              {
+                "name": "Id",
+                "type": "Int32",
+                "physicalType": "int"
+              }
+            ]
+          }
+        },
+        "destination": {
+          "tableOption": "autoCreate",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "dt1"
+          }
+        },
+        "enableStaging": true,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "Id",
+                "type": "Int32",
+                "physicalType": "int"
+              },
+              "destination": {
+                "name": "Id",
+                "physicalType": "int"
+              }
+            },
+            {
+              "source": {
+                "name": "dt",
+                "type": "DateTime",
+                "physicalType": "datetime2",
+                "precision": 7
+              },
+              "destination": {
+                "name": "dt",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "N1",
+                "type": "String",
+                "physicalType": "nvarchar",
+                "length": "255"
+              },
+              "destination": {
+                "name": "N1",
+                "physicalType": "varchar",
+                "length": "255"
+              }
+            },
+            {
+              "source": {
+                "name": "Amount",
+                "type": "Decimal",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 18
+              },
+              "destination": {
+                "name": "Amount",
+                "physicalType": "decimal",
+                "scale": 2,
+                "precision": 18
+              }
+            },
+            {
+              "source": {
+                "name": "Quantity",
+                "type": "Int32",
+                "physicalType": "int"
+              },
+              "destination": {
+                "name": "Quantity",
+                "physicalType": "int"
+              }
+            },
+            {
+              "source": {
+                "name": "IsActive",
+                "type": "Boolean",
+                "physicalType": "bit"
+              },
+              "destination": {
+                "name": "IsActive",
+                "physicalType": "bit"
+              }
+            },
+            {
+              "source": {
+                "name": "GId",
+                "type": "Guid",
+                "physicalType": "uniqueidentifier"
+              },
+              "destination": {
+                "name": "GId",
+                "physicalType": "uniqueidentifier"
+              }
+            },
+            {
+              "source": {
+                "name": "Score",
+                "type": "Double",
+                "physicalType": "float"
+              },
+              "destination": {
+                "name": "Score",
+                "physicalType": "float"
+              }
+            },
+            {
+              "source": {
+                "name": "D1",
+                "type": "String",
+                "physicalType": "nvarchar",
+                "length": "MAX"
+              },
+              "destination": {
+                "name": "D1",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "d7edaf90-09ed-4154-8c33-07719fb15705",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "lnd",
+            "table": "dock_spec"
+          },
+          "changeDataSettings": {
+            "readMethod": "SnapshotPlusIncremental",
+            "columns": [
+              {
+                "name": "sf_batch_id",
+                "type": "Int64",
+                "physicalType": "bigint"
+              }
+            ]
+          }
+        },
+        "destination": {
+          "tableOption": "autoCreate",
+          "datasetSettings": {
+            "schema": "lnd",
+            "table": "dock_spec"
+          }
+        },
+        "enableStaging": true,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "6c091d64-394a-4a88-b86a-28ddca651806",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "BuildVersion"
+          },
+          "changeDataSettings": {
+            "readMethod": "SnapshotPlusIncremental",
+            "columns": [
+              {
+                "name": "VersionDate",
+                "type": "DateTime",
+                "physicalType": "datetime"
+              }
+            ]
+          }
+        },
+        "destination": {
+          "tableOption": "autoCreate",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "BuildVersion"
+          }
+        },
+        "enableStaging": true,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "648b0eb7-045e-49a7-b31a-05f22b69f0b7",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "db1"
+          },
+          "changeDataSettings": {
+            "readMethod": "SnapshotPlusIncremental",
+            "columns": [
+              {
+                "name": "d",
+                "type": "Date",
+                "physicalType": "date"
+              }
+            ]
+          }
+        },
+        "destination": {
+          "tableOption": "autoCreate",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "db1"
+          }
+        },
+        "enableStaging": true,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "e94a39d9-83d7-45f1-82e6-83a843eb990a",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "dspec"
+          },
+          "changeDataSettings": {
+            "readMethod": "SnapshotPlusIncremental",
+            "columns": [
+              {
+                "name": "sf_batch_id",
+                "type": "Int64",
+                "physicalType": "bigint"
+              }
+            ]
+          }
+        },
+        "destination": {
+          "tableOption": "autoCreate",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "dspec"
+          }
+        },
+        "enableStaging": true,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "8d258a90-d2c4-4217-8a78-feed7f6e137f",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "lnd2",
+            "table": "dock_spec"
+          },
+          "changeDataSettings": {
+            "readMethod": "SnapshotPlusIncremental",
+            "columns": [
+              {
+                "name": "system_ts",
+                "type": "DateTime",
+                "physicalType": "datetime2"
+              }
+            ]
+          }
+        },
+        "destination": {
+          "tableOption": "autoCreate",
+          "datasetSettings": {
+            "schema": "lnd2",
+            "table": "dock_spec"
+          }
+        },
+        "enableStaging": true,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    }
+  ]
+}

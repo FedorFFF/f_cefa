@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "CopyJob",
+    "displayName": "copy_incr_ad2025",
+    "description": "increment"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7618e953-4921-bf5c-4cab-d30b5daceea2"
+  }
+}
